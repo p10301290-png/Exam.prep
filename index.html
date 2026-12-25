@@ -744,6 +744,10 @@ html[data-theme=dark] .card,html[data-theme=dark] .topic,html[data-theme=dark] .
 /* tap ripple (JS adds .ps-rip span) */
 .ps-rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:psRip .6s ease-out forwards}
 @keyframes psRip{to{transform:scale(1);opacity:0}}
+.task,#dayRevision .dr{-webkit-tap-highlight-color:transparent}
+.task .ps-rip,#dayRevision .dr .ps-rip{top:0!important;bottom:0;left:0!important;width:45%!important;height:auto!important;border-radius:0;background:linear-gradient(90deg,transparent,currentColor,transparent);opacity:.16;transform:translateX(-100%);animation:psSide .55s ease-out forwards}
+@keyframes psSide{to{transform:translateX(230%);opacity:0}}
+html body .task:active{transform:none!important}
 button,.btn,.filter,.task,.acc-head,.mobile-nav button{position:relative;overflow:hidden}
 .mobile-nav button,.acc-head{overflow:hidden}
 
@@ -793,7 +797,7 @@ input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{b
 </style>
 <script id="ps-fx-js">
 /* tap ripple */
-(function(){document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button,.btn,.filter,.acc-head,.task');if(b&&b.closest('.mobile-nav'))return;
+(function(){document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button,.btn,.filter,.acc-head,.task,#dayRevision .dr');if(b&&b.closest('.mobile-nav'))return;
  if(!b||b.disabled)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*1.6,x=document.createElement('span');
  x.className='ps-rip';x.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
  b.appendChild(x);setTimeout(function(){x.remove()},650)},{passive:true})})();
@@ -872,7 +876,7 @@ h1{font-size:31px;font-weight:800;letter-spacing:-.05em;line-height:1.04}
 
 /* task rows: accent rail on hover/press */
 .task{transition:background .2s,padding .2s}
-.task:active{background:var(--gl)!important}
+
 .task.done{opacity:.5}
 
 /* floating dock nav */
@@ -985,6 +989,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="hd-col">
       <div class="card focus-card"><div class="eyebrow">YOUR NEXT BEST STEP</div><h2 id="focusTitle">Start with a foundation chapter.</h2><p id="focusDesc">Choose one high-priority topic, learn the basics, then solve a small set of questions.</p><div class="focus-meta"><span class="pill" id="focusPriority">Very High priority</span><span class="pill" id="focusPhase">Phase 1</span></div><button class="btn" id="focusStart">Open recommended chapter ↗</button></div>
       <div class="card" id="pxRevision"></div>
+      <div class="card" id="dayRevision"></div>
       <div class="card"><div class="section-head"><div><h2>Today’s plan</h2><p id="planSub">Your daily blueprint, one slot at a time.</p></div><span class="pill purple" id="todayLabel">TODAY</span></div><div class="task-list" id="todayTasks"></div></div>
     </div>
     <div class="hd-col">
@@ -1256,10 +1261,10 @@ const PLAN_WK={
  maths:[['Number System','Simplification','HCF and LCM'],['Percentage','Ratio and Proportion','Average'],['Profit and Loss','Discount','Simple + Compound Interest'],['Time and Work','Time Speed Distance (part 1)','Time Speed Distance (part 2)'],['Mensuration (part 1)','Mensuration (part 2)','Basic Algebra'],['Basic Geometry','Data Interpretation','Mixed revision of weak maths chapters']],
  reas:[['Analogy','Classification (odd one out)'],['Number + Alphabet Series + Missing Number','Coding-Decoding'],['Blood Relations','Direction Sense'],['Ranking and Order','Venn Diagram'],['Syllogism','Mathematical Operations'],['Calendar and Clock','Non-verbal (paper folding, mirror image, figure counting)']],
  eng:[['Error Spotting (parts of speech, tenses, subject-verb)','Fill in the Blanks'],['Synonyms and Antonyms','One-word Substitution'],['Idioms and Phrases','Spelling Correction'],['Active-Passive Voice','Direct-Indirect Speech'],['Sentence Improvement','Cloze Test'],['Reading Comprehension','Para Jumbles']],
- ga:[['Ancient History + Constitution basics','India physical geography (mountains, rivers) + Physics 1','Important Days + Organisations and HQ'],['Medieval History + Fundamental Rights, DPSP','Climate, soil + Chemistry 1','Books-Authors + Awards'],['Modern History 1 (1857 aur uske baad) + Parliament','Agriculture, resources + Biology 1','Economy basics (RBI, banks, budget, taxes)'],['Modern History 2 (freedom movement) + President, PM, Judiciary','World geography (continents, oceans) + Physics 2','Sports + Capitals, Currencies, Leaders'],['History revision + Important Articles and Amendments','National parks, map work + Chemistry 2, Biology 2','Science and Tech, Defence, Government Schemes'],['Mixed History PYQ + mixed Polity PYQ','Mixed Geography and Science PYQ','Static GK revision']]
+ ga:[['Ancient History + Constitution basics','India physical geography (mountains, rivers) + Physics 1','Important Days + Organisations and HQ'],['Medieval History + Fundamental Rights, DPSP','Climate, soil + Chemistry 1','Books-Authors + Awards'],['Modern History 1 (1857 onwards) + Parliament','Agriculture, resources + Biology 1','Economy basics (RBI, banks, budget, taxes)'],['Modern History 2 (freedom movement) + President, PM, Judiciary','World geography (continents, oceans) + Physics 2','Sports + Capitals, Currencies, Leaders'],['History revision + Important Articles and Amendments','National parks, map work + Chemistry 2, Biology 2','Science and Tech, Defence, Government Schemes'],['Mixed History PYQ + mixed Polity PYQ','Mixed Geography and Science PYQ','Static GK revision']]
 };
-const PLAN_P2={7:['Maths + Reasoning round 2','Weak 30% chapters dubara. Maths ke har chapter ke 30 timed PYQ, Reasoning me non-verbal aur weak topics.'],8:['English + GA round 2','English ke sare grammar topics ka timed set, vocab test. GA ke weak topics, short notes revise.'],9:['Mixed sectionals','Roz ek subject ka 30 question timed set (Maths 25 min, Reasoning 25 min, English 20 min, GA 15 min).'],10:['Full session sets','Roz ek poora PYQ paper ya session. Galtiyan likho. Saturday ko 4 subject ka bada test.']};
-const PLAN_DRILL={1:'Tables 2 se 20 aur 2-digit x 1-digit mental multiplication · 10 min tables, 20 min multiplication',2:'Squares 1 se 30 aur cubes 1 se 15 · 10 min yaad, 20 min questions',3:'Fractions aur percentage equivalents (1/2 se 1/20 ko %) · 10 min yaad, 20 conversion questions',4:'Addition, subtraction, division speed aur approximation · 30 min timed drill',5:'Simplification (BODMAS) aur square root / cube root · 15 questions, 25 min timer',6:'Mixed 20 questions speed test · 20 min test, 10 min check',0:'Hafte ka weak area dubara · 30 min repair'};
+const PLAN_P2={7:['Maths + Reasoning round 2','Redo your weakest 30% chapters. 30 timed PYQs per Maths chapter; non-verbal and weak topics in Reasoning.'],8:['English + GA round 2','Timed sets on all English grammar topics, plus a vocab test. Revise weak GA topics and short notes.'],9:['Mixed sectionals','One 30-question timed set for one subject daily (Maths 25 min, Reasoning 25 min, English 20 min, GA 15 min).'],10:['Full session sets','One full PYQ paper or session daily. Write down mistakes. Big 4-subject test on Saturday.']};
+const PLAN_DRILL={1:'Tables 2 to 20 and 2-digit x 1-digit mental multiplication · 10 min tables, 20 min multiplication',2:'Squares 1 to 30 and cubes 1 to 15 · 10 min memorise, 20 min questions',3:'Fraction and percentage equivalents (1/2 to 1/20 as %) · 10 min memorise, 20 conversion questions',4:'Addition, subtraction, division speed and approximation · 30 min timed drill',5:'Simplification (BODMAS) and square root / cube root · 15 questions, 25 min timer',6:'Mixed 20 questions speed test · 20 min test, 10 min check',0:'Redo this week’s weak area · 30 min repair'};
 const PLAN_SUBJ={1:['Maths','GA'],2:['English','Reasoning'],3:['GA','Maths'],4:['Reasoning','English'],5:['Maths','GA']};
 const PLAN_KEY={Maths:'maths',Reasoning:'reas',English:'eng',GA:'ga'};
 function parseKey(k){const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
@@ -1278,43 +1283,43 @@ function planForDayCHSL(info,dueN){
   const tm=n===1?T1:T2,pill=n===1?P1:P2;
   if(phase===1){
    const t=PLAN_WK[PLAN_KEY[sub]][wi][col];
-   const how=sub==='GA'?'Ek block me topics: textbook se short notes, phir PYQ'+(dow===5&&n===2?'. Pehle 60 min static topic, aakhri 30 min Current Affairs.':'.'):'Concept 10 min (textbook) → 25–30 PYQ timer lagake → check 15 min → mistake log 15 min. Bada chapter ho to 2 blocks.';
+   const how=sub==='GA'?'Topics in one block: short notes from the textbook, then PYQs'+(dow===5&&n===2?'. First 60 min static topic, last 30 min Current Affairs.':'.'):'Concept 10 min (textbook) → 25–30 timed PYQs → 15 min check → 15 min mistake log. Use 2 blocks for a big chapter.';
    return ['Block '+n+' ('+tm+') · '+t,sub+' · '+how,pill];
   }
-  let f=PLAN_P2[Math.min(week,10)];const fs={7:['Maths','Reasoning'],8:['English','GA']}[week];if(fs&&!fs.includes(sub))f=['Timed set + repair','Is hafte ka focus dusre subjects par hai. '+sub+' ke weak chapters ka timed PYQ set karo.'];
-  return ['Block '+n+' ('+tm+') · '+sub+' — '+f[0],'Week '+week+': '+f[1]+' Har block ke baad 15 min mistake log.',pill];
+  let f=PLAN_P2[Math.min(week,10)];const fs={7:['Maths','Reasoning'],8:['English','GA']}[week];if(fs&&!fs.includes(sub))f=['Timed set + repair','This week’s focus is on other subjects. Do a timed PYQ set on weak '+sub+' chapters.'];
+  return ['Block '+n+' ('+tm+') · '+sub+' — '+f[0],'Week '+week+': '+f[1]+' 15 min mistake log after each block.',pill];
  };
  let b1,b2;
  if(dow===0){
-  b1=['Block 1 ('+T1+') · Weak chapters + mistake log','Poore hafte ki mistake log dubara solve karo, adhure chapters khatam karo, formulas aur short notes padho. Naya chapter shuru mat karo.',P1];
-  b2=['Block 2 ('+T2+') · Half day off','Aaram, ghar, ghoomna. Brain ko rest zaroori hai.','REST'];
+  b1=['Block 1 ('+T1+') · Weak chapters + mistake log','Re-solve the whole week’s mistake log, finish incomplete chapters, read formulas and short notes. Do not start a new chapter.',P1];
+  b2=['Block 2 ('+T2+') · Half day off','Relax, spend time at home, take a walk. Your brain needs rest.','REST'];
  }else if(dow===6){
   if(phase===3){
-   b1=['Block 1 ('+T1+') · Full-length mock','Exam jaisa time aur schedule. Pehle easy, phir medium, hard last me. Ek question par 1.5 min se zyada nahi.',P1];
-   b2=['Block 2 ('+T2+') · Mock analysis + mistake log','Mock se do guna time analysis. Weak chapters ki list banao aur agle 2 din me theek karo.',P2];
+   b1=['Block 1 ('+T1+') · Full-length mock','Exam-like timing and schedule. Easy first, then medium, hard last. No more than 1.5 min per question.',P1];
+   b2=['Block 2 ('+T2+') · Mock analysis + mistake log','Spend twice the mock time on analysis. List weak chapters and fix them in the next 2 days.',P2];
   }else{
    const q=phase===1?15:20;
-   b1=['Block 1 ('+T1+') · Sectional test','4 subjects, '+q+'-'+q+' questions, '+q*4+' questions total, 1 min per question ('+fmtT(SL[3][0])+'–'+fmtT(m2t(t2m(SL[3][0])+60))+'). Phir '+fmtT(m2t(t2m(SL[3][0])+60))+'–'+fmtT(SL[3][1])+' score likho, galat aur lucky guess alag mark karo.',P1];
-   b2=['Block 2 ('+T2+') · Test analysis + mistake log','Galat questions ka sahi tareeka samjho, mistake log me likho, weak chapters ki list banao.',P2];
+   b1=['Block 1 ('+T1+') · Sectional test','4 subjects, '+q+'-'+q+' questions, '+q*4+' questions in total, 1 min per question ('+fmtT(SL[3][0])+'–'+fmtT(m2t(t2m(SL[3][0])+60))+'). Then '+fmtT(m2t(t2m(SL[3][0])+60))+'–'+fmtT(SL[3][1])+' note your score; mark wrong answers and lucky guesses separately.',P1];
+   b2=['Block 2 ('+T2+') · Test analysis + mistake log','Learn the correct method for wrong questions, add them to the mistake log and list weak chapters.',P2];
   }
  }else if(phase===3){
   if(dow===2||dow===4){
-   b1=['Block 1 ('+T1+') · Full-length mock','Exam jaisa time aur schedule. Negative marking ka dhyan rakho, andaza tabhi lagao jab 1 option pakka kat sake.',P1];
-   b2=['Block 2 ('+T2+') · Mock analysis','Mock se do guna time analysis. Galtiyan mistake log me likho.',P2];
+   b1=['Block 1 ('+T1+') · Full-length mock','Exam-like timing and schedule. Mind negative marking; guess only if you can surely rule out 1 option.',P1];
+   b2=['Block 2 ('+T2+') · Mock analysis','Spend twice the mock time on analysis. Add mistakes to the mistake log.',P2];
   }else{
-   b1=['Block 1 ('+T1+') · Weak topics repair','Pichhle mock ke weak chapters timed PYQ se theek karo.',P1];
-   b2=['Block 2 ('+T2+') · Revision','Formulas, vocab, mistake log revision aur current affairs.',P2];
+   b1=['Block 1 ('+T1+') · Weak topics repair','Fix weak chapters from the last mock using timed PYQs.',P1];
+   b2=['Block 2 ('+T2+') · Revision','Formulas, vocab, mistake log revision and current affairs.',P2];
   }
  }else{
   b1=chapterBlock(1,PLAN_SUBJ[dow][0]);b2=chapterBlock(2,PLAN_SUBJ[dow][1]);
  }
- const vocab=dow===0?[slotRange(SL[2])+' · Vocab revision','Poore hafte ke 70 words ek baar revise karo, aur hard words page dobara dekho.','VOCAB']:[slotRange(SL[2])+' · Vocab (10 naye words)','15 min: 10 naye words (English + Hindi meaning, synonym, antonym, apna sentence) · 10 min kal ke 10 words yaad karo · 5 min quick quiz.','VOCAB'];
- const loop='Aaj ki mistakes journal me likho'+(dueN?' ('+dueN+' mistake review due)':'')+', hours + chapter + PYQ count + accuracy entry karo'+(dow===6?', sectional score entry karo':dow===0?', weekly review checklist bharo':'')+'. Kal ka chapter dekh ke book nikal lo.';
+ const vocab=dow===0?[slotRange(SL[2])+' · Vocab revision','Revise all 70 words from the week once and recheck your hard-words page.','VOCAB']:[slotRange(SL[2])+' · Vocab (10 new words)','15 min: 10 new words (English + Hindi meaning, synonym, antonym, your own sentence) · 10 min recall yesterday’s 10 words · 5 min quick quiz.','VOCAB'];
+ const loop='Write today’s mistakes in your journal'+(dueN?' ('+dueN+' mistake review due)':'')+', log hours + chapter + PYQ count + accuracy'+(dow===6?', log your sectional score':dow===0?', fill in the weekly review checklist':'')+'. Check tomorrow’s chapter and keep the book ready.';
  return [
-  [slotRange(SL[0])+' · Fresh up','Uthna, paani peena, fresh hona, desk par baithna. Phone door rakhna.','START'],
+  [slotRange(SL[0])+' · Fresh up','Wake up, drink water, freshen up, sit at your desk. Keep your phone away.','START'],
   [slotRange(SL[1])+' · Basic maths calculation',PLAN_DRILL[dow],'30 MIN'],
   vocab,b1,
-  [slotRange(SL[4])+' · Nasta break','Nasta, thoda tehelna. Phone ya social media nahi.','BREAK'],
+  [slotRange(SL[4])+' · Snack break','Have a snack, walk a little. No phone or social media.','BREAK'],
   b2,
   [slotRange(SL[6])+' · Close the loop',loop,'JOURNAL']
  ];
@@ -1346,11 +1351,11 @@ const MTS_MR=[
  [['Data Interpretation (table + bar)','Calendar, Clock, Dictionary order'],['Mixed Maths timed set (20 Q, 25 min)','Mixed Reasoning set (20 Q, 20 min) + figure basics']]
 ];
 const MTS_P2={
- GA:{7:'History + Polity + Geography round 2: topic-wise timed sets, galti wale topics ke facts dobara',8:'Science + Economy + Static GK round 2: timed sets',9:'Roz GA ka 25-Q timed set (18 min, -1 rule) + analysis + weak facts',10:'Full GA section: 25 Q in 20 min, 2 sets + analysis'},
+ GA:{7:'History + Polity + Geography round 2: topic-wise timed sets, revisit facts from topics you got wrong',8:'Science + Economy + Static GK round 2: timed sets',9:'Daily 25-Q GA timed set (18 min, -1 rule) + analysis + weak facts',10:'Full GA section: 25 Q in 20 min, 2 sets + analysis'},
  EN:{7:'Vocab sets: Syn-Ant, Idioms, OWS, Spelling (25 Q timed)',8:'Grammar sets: Error Spotting, FIB, Sentence Improvement, Voice/Speech (25 Q timed)',9:'RC + Cloze + Para Jumbles mixed section (25 Q)',10:'Full English section: 25 Q in 22 min, 2 sets + analysis'},
- MR:{7:'Weak chapters repair: Maths 30 timed PYQ + Reasoning weak topics',8:'Session-I set: 40 Q in 45 min (Maths 20 + Reasoning 20), koi sawal khali nahi',9:'Weak chapters repair + ek 40-Q Session-I set',10:'2 Session-I sets (40 Q, 45 min each) + analysis'}
+ MR:{7:'Weak chapters repair: Maths 30 timed PYQ + Reasoning weak topics',8:'Session-I set: 40 Q in 45 min (Maths 20 + Reasoning 20), leave no question blank',9:'Weak chapters repair + one 40-Q Session-I set',10:'2 Session-I sets (40 Q, 45 min each) + analysis'}
 };
-const MTS_DRILL={1:'MATHS · Tables 2–20 + 2-digit x 1-digit mental multiplication · 10 min tables, 20 min multiplication',2:'REASONING · Series + Coding-Decoding: 15 Q timer 20 min, 10 min check',3:'MATHS · Fraction-percent equivalents (1/2 se 1/20) · 10 min yaad, 20 conversion Q',4:'REASONING · Analogy + Odd One Out + Blood Relation: 15 Q timer 20 min, 10 min check',5:'MATHS · Squares 1–30, cubes 1–15 + Simplification 15 Q (25 min timer)',6:'MIXED · 10 Maths + 10 Reasoning speed test · 20 min test, 10 min check',0:'Hafte ka weak Maths/Reasoning chapter dubara · 30 min repair'};
+const MTS_DRILL={1:'MATHS · Tables 2–20 + 2-digit x 1-digit mental multiplication · 10 min tables, 20 min multiplication',2:'REASONING · Series + Coding-Decoding: 15 Q timer 20 min, 10 min check',3:'MATHS · Fraction-percent equivalents (1/2 to 1/20) · 10 min memorise, 20 conversion Q',4:'REASONING · Analogy + Odd One Out + Blood Relation: 15 Q timer 20 min, 10 min check',5:'MATHS · Squares 1–30, cubes 1–15 + Simplification 15 Q (25 min timer)',6:'MIXED · 10 Maths + 10 Reasoning speed test · 20 min test, 10 min check',0:'Redo this week’s weak Maths/Reasoning chapter · 30 min repair'};
 const MTS_SUBJ={1:['GA','EN'],2:['EN','GA'],3:['GA','MR'],4:['EN','GA'],5:['EN','MR']};
 const MTS_NAME={GA:'GA',EN:'English',MR:'Maths + Reasoning'};
 const MTS_COL={GA:{1:0,2:1,3:2,4:3},EN:{1:0,2:1,4:2,5:3},MR:{3:0,5:1}};
@@ -1362,57 +1367,57 @@ function planForDayMTS(info,dueN){
  const splits=(m,w)=>{const a=w.map(x=>r5(m*x));a[a.length-1]=Math.max(5,m-a.slice(0,-1).reduce((s,x)=>s+x,0));return a};
  const how=(sub,m)=>{
   const long=m>=105;
-  if(sub==='GA'){const s=splits(m,[.2,.4,.2,.2]);return `${s[0]} min notes (textbook/NCERT/Lucent) + GA copy mein 10–15 one-line facts → ${s[1]} min topic PYQ (${long?35:25} Q; aandhi guess mat karo: random guess ka expected marks 0 hai, par 1–2 option kat sakein to mark karo, galat par -1) → ${s[2]} min check: galat aur lucky guess ke facts copy mein → ${s[3]} min kal ke topic ke facts ka quick recall.`}
-  if(sub==='EN'){const s=splits(m,[.15,.45,.2,.2]);return `${s[0]} min rules/words (sirf aaj ka topic) → ${s[1]} min PYQ (${long?40:28} Q, timer) → ${s[2]} min check, galat Q alag mark → ${s[3]} min mistake log + naye words vocab notebook mein.`}
-  const h=Math.floor(m/2);return `${h} min MATHS: 10 min concept/formula, phir PYQ timer ke saath (1 min per Q, jo 90 sec mein na bane use chhodo), 10 min check → ${m-h} min REASONING: PYQ timer ke saath, 10 min check. Session-I mein negative nahi hai: exam mein sab attempt karna.`};
+  if(sub==='GA'){const s=splits(m,[.2,.4,.2,.2]);return `${s[0]} min notes (textbook/NCERT/Lucent) + 10–15 one-line facts in your GA notebook → ${s[1]} min topic PYQ (${long?35:25} Q; no blind guesses: a random guess is worth 0 marks on average, but answer if you can rule out 1–2 options; -1 per wrong) → ${s[2]} min check: note facts from wrong answers and lucky guesses → ${s[3]} min quick recall of yesterday’s topic facts.`}
+  if(sub==='EN'){const s=splits(m,[.15,.45,.2,.2]);return `${s[0]} min rules/words (today’s topic only) → ${s[1]} min PYQ (${long?40:28} Q, timer) → ${s[2]} min check, mark wrong Qs separately → ${s[3]} min mistake log + new words into the vocab notebook.`}
+  const h=Math.floor(m/2);return `${h} min MATHS: 10 min concept/formula, then timed PYQs (1 min per Q, skip any that takes over 90 sec), 10 min check → ${m-h} min REASONING: timed PYQs, 10 min check. Session-I has no negative marking: attempt everything in the exam.`};
  const ttl=(n,sub,topic,tm,pill)=>['Block '+n+' ('+tm+') · '+MTS_NAME[sub]+' — '+topic,'',pill];
  const chapterBlock=(n,sub)=>{
   const tm=n===1?T1:T2,pill=n===1?P1:P2,m=dur(n===1?SL[3]:SL[5]),col=MTS_COL[sub][dow];
   if(phase===1){
    if(sub==='GA')return ['Block '+n+' ('+tm+') · GA — '+MTS_GA[wi][col],'GA (merit) · '+how('GA',m),pill];
    if(sub==='EN')return ['Block '+n+' ('+tm+') · English — '+MTS_EN[wi][col],'English (merit) · '+how('EN',m),pill];
-   const pr=MTS_MR[wi][col];return ['Block '+n+' ('+tm+') · Maths: '+pr[0]+' + Reasoning: '+pr[1],'Session-I (sirf qualify) · '+how('MR',m),pill];
+   const pr=MTS_MR[wi][col];return ['Block '+n+' ('+tm+') · Maths: '+pr[0]+' + Reasoning: '+pr[1],'Session-I (qualifying only) · '+how('MR',m),pill];
   }
   const f=MTS_P2[sub][Math.min(week,10)];
-  return ['Block '+n+' ('+tm+') · '+MTS_NAME[sub]+' — '+f,'Week '+week+': '+(sub==='MR'?'Maths + Reasoning sirf qualifying hai, isliye kam time. ':'')+'Har block ke baad mistake log.',pill];
+  return ['Block '+n+' ('+tm+') · '+MTS_NAME[sub]+' — '+f,'Week '+week+': '+(sub==='MR'?'Maths + Reasoning is qualifying only, so less time. ':'')+'Mistake log after each block.',pill];
  };
  let b1,b2;
- const mockText='Session-I (Maths 20 + Reasoning 20, 45 min, koi negative nahi, sab attempt) → 5 min break → Session-II (English 25 + GA 25, 45 min, -1 per galat) → bacha hua time turant check. Session-II mein English pehle, GA baad mein. Score Test centre mein likho.';
+ const mockText='Session-I (Maths 20 + Reasoning 20, 45 min, no negative marking, attempt all) → 5 min break → Session-II (English 25 + GA 25, 45 min, -1 per wrong) → use leftover time to check. In Session-II do English first, GA after. Log the score in Test centre.';
  if(dow===0){
-  b1=['Block 1 ('+T1+') · GA + English revision','Poore hafte ki GA/English mistake log dubara solve karo, GA facts copy padho, adhure topics khatam karo. Maths/Reasoning ke formulas sirf 30 min. Naya chapter shuru mat karo.',P1];
-  b2=['Block 2 ('+T2+') · Half day off','Aaram, ghar, ghoomna. Brain ko rest zaroori hai.','REST'];
+  b1=['Block 1 ('+T1+') · GA + English revision','Re-solve the week’s GA/English mistake log, read your GA facts notebook, finish incomplete topics. Maths/Reasoning formulas for 30 min only. Do not start a new chapter.',P1];
+  b2=['Block 2 ('+T2+') · Half day off','Relax, spend time at home, take a walk. Your brain needs rest.','REST'];
  }else if(dow===6){
   if(phase===1){
-   b1=['Block 1 ('+T1+') · Weekly test (50 Q)','Session-I part: 20 Q (Maths 10 + Reasoning 10) 20 min, koi negative nahi → Session-II part: 30 Q (English 15 + GA 15) 30 min, galat par -1. Phir 20 min turant check. Score Test centre mein likho.',P1];
-   b2=['Block 2 ('+T2+') · Test analysis + mistake log','Galat aur lucky guess alag mark karo, GA facts copy mein likho, weak chapters ki list banao. Target: Session-I me 20/40 se upar, English/GA me accuracy 80%+.',P2];
+   b1=['Block 1 ('+T1+') · Weekly test (50 Q)','Session-I part: 20 Q (Maths 10 + Reasoning 10) 20 min, no negative marking → Session-II part: 30 Q (English 15 + GA 15) 30 min, -1 per wrong. Then a 20 min check. Log the score in Test centre.',P1];
+   b2=['Block 2 ('+T2+') · Test analysis + mistake log','Mark wrong answers and lucky guesses separately, note GA facts, list weak chapters. Target: above 20/40 in Session-I, 80%+ accuracy in English/GA.',P2];
   }else{
    b1=['Block 1 ('+T1+') · '+(phase===2?'Full MTS paper (90 Q, 2 sessions)':'Full-length MTS mock'),mockText,P1];
-   b2=['Block 2 ('+T2+') · Mock analysis + mistake log','Mock se do guna time analysis. Galat Q ka sahi tareeka samjho, weak topics ki list banao, GA facts copy mein likho. Session-II ka score -1 laga ke gino.',P2];
+   b2=['Block 2 ('+T2+') · Mock analysis + mistake log','Spend twice the mock time on analysis. Learn the correct method for wrong Qs, list weak topics, note GA facts. Count the Session-II score with -1 marking.',P2];
   }
  }else if(phase===3){
   if(dow===2||dow===4){
    b1=['Block 1 ('+T1+') · Full-length MTS mock',mockText,P1];
-   b2=['Block 2 ('+T2+') · Mock analysis','Mock se do guna time analysis. English/GA ki galtiyan pehle, phir Maths/Reasoning. Mistake log update karo.',P2];
+   b2=['Block 2 ('+T2+') · Mock analysis','Spend twice the mock time on analysis. English/GA mistakes first, then Maths/Reasoning. Update the mistake log.',P2];
   }else if(dow===1){
-   b1=['Block 1 ('+T1+') · GA weak topics + monthly CA capsule','Pichhle mock ke GA weak topics ki facts + pichhle 6–8 mahine ka current affairs capsule. 25-Q GA timed set 18 min.',P1];
-   b2=['Block 2 ('+T2+') · English weak topics repair','Pichhle mock ke English weak topics ka 25-Q timed set (22 min) + vocab notebook revision.',P2];
+   b1=['Block 1 ('+T1+') · GA weak topics + monthly CA capsule','Facts for weak GA topics from the last mock + a current affairs capsule of the past 6–8 months. 25-Q GA timed set 18 min.',P1];
+   b2=['Block 2 ('+T2+') · English weak topics repair','A 25-Q timed set on weak English topics from the last mock (22 min) + vocab notebook revision.',P2];
   }else if(dow===3){
-   b1=['Block 1 ('+T1+') · Static GK + GA PYQ','Folk dance, festivals, instruments, census, awards, sports ki lists revise karo + 30 PYQ weak topics ke.',P1];
-   b2=['Block 2 ('+T2+') · Maths + Reasoning weak repair','Session-I ke weak chapters ke 25 timed PYQ. Sirf qualify karna hai, isliye ek hi block.',P2];
+   b1=['Block 1 ('+T1+') · Static GK + GA PYQ','Folk dance, festivals, instruments, census, awards, revise the sports lists + 30 PYQs on weak topics.',P1];
+   b2=['Block 2 ('+T2+') · Maths + Reasoning weak repair','25 timed PYQs on weak Session-I chapters. You only need to qualify, so just one block.',P2];
   }else{
-   b1=['Block 1 ('+T1+') · English repair','Idioms, OWS, Syn-Ant, Spelling ka timed set + RC/Cloze ek passage.',P1];
-   b2=['Block 2 ('+T2+') · Revision','Mistake log revision, GA facts copy, formulas aur Current Affairs.',P2];
+   b1=['Block 1 ('+T1+') · English repair','Idioms, OWS, Syn-Ant, Timed set on Spelling + one RC/Cloze passage.',P1];
+   b2=['Block 2 ('+T2+') · Revision','Mistake log revision, GA facts copy, formulas and Current Affairs.',P2];
   }
  }else{
   b1=chapterBlock(1,MTS_SUBJ[dow][0]);b2=chapterBlock(2,MTS_SUBJ[dow][1]);
  }
- const vocab=dow===0?[slotRange(SL[2])+' · Vocab revision','Poore hafte ke 70 words ek baar revise karo, aur hard words page dobara dekho.','MUST']:[slotRange(SL[2])+' · Vocab (10 naye words)','English merit ka hissa hai. 15 min: 10 naye words (English + Hindi meaning, synonym, antonym, apna sentence; words PYQ se) · 10 min kal ke 10 words yaad karo · 5 min quick quiz.','MUST'];
- const loop='Mistake log 10 min (kal ki galtiyan dubara 5 min + aaj ki likho 5 min'+(dueN?', '+dueN+' mistake review due':'')+') → Current Affairs 15 min (aaj ki 5–8 important news, ek line mein CA copy mein'+(dow===0?'; Sunday: poore hafte ka CA recap':'')+') → 5 min journal: hours, chapter, PYQ count, accuracy'+(dow===6?', test score':dow===0?', weekly review':'')+'. Kal ki book nikal ke rakho.';
+ const vocab=dow===0?[slotRange(SL[2])+' · Vocab revision','Revise all 70 words from the week once and recheck your hard-words page.','MUST']:[slotRange(SL[2])+' · Vocab (10 new words)','English counts towards merit. 15 min: 10 new words (English + Hindi meaning, synonym, antonym, your own sentence; words from PYQs) · 10 min recall yesterday’s 10 words · 5 min quick quiz.','MUST'];
+ const loop='Mistake log 10 min (5 min redo yesterday’s mistakes + 5 min write today’s'+(dueN?', '+dueN+' mistake review due':'')+') → Current Affairs 15 min (5–8 important news items of today, one line each in your CA notebook'+(dow===0?'; Sunday: recap of the week’s CA':'')+') → 5 min journal: hours, chapter, PYQ count, accuracy'+(dow===6?', test score':dow===0?', weekly review':'')+'. Keep tomorrow’s book ready.';
  return [
-  [slotRange(SL[0])+' · Fresh up','Uthna, paani peena, desk par baithna, phone door. Thaka ho to minimum sirf 3 MUST kaam karo (drill, vocab, close the loop), streak mat todo; baaki bonus.','START'],
-  [slotRange(SL[1])+' · Qualifying drill (Maths/Reasoning)',MTS_DRILL[dow]+'. Sirf qualify karna hai, isliye speed + accuracy ka roz ka chhota dose.','MUST'],
+  [slotRange(SL[0])+' · Fresh up','Get up, drink water, sit at your desk, keep the phone away. If tired, do just the 3 MUST tasks (drill, vocab, close the loop) and keep your streak; the rest is bonus.','START'],
+  [slotRange(SL[1])+' · Qualifying drill (Maths/Reasoning)',MTS_DRILL[dow]+'. You only need to qualify, so a small daily dose of speed + accuracy.','MUST'],
   vocab,b1,
-  [slotRange(SL[4])+' · Nasta break','Nasta, thoda tehelna. Phone ya social media nahi.','BREAK'],
+  [slotRange(SL[4])+' · Snack break','Have a snack, walk a little. No phone or social media.','BREAK'],
   b2,
   [slotRange(SL[6])+' · Close the loop (+ Current Affairs)',loop,'MUST']
  ];
@@ -1473,7 +1478,7 @@ function renderTopics(){
  const container=document.getElementById('topicList');if(!list.length){container.innerHTML='<div class="card empty">No chapters match those filters. Try another search.</div>';return}
  const groups={};list.forEach(t=>(groups[t.phase]??=[]).push(t));
  const openIds=new Set([...container.querySelectorAll('.chapter-checklist[open]')].map(d=>d.closest('.topic')?.querySelector('[data-status-topic]')?.dataset.statusTopic).filter(Boolean));
- const cardOf=t=>{const st=getStatus(t),saved=state.statuses[t.id]||{},rd=topicReadiness(t.id),doneSteps=READINESS_STEPS.filter(([k])=>rd[k]).length;return `<article class="topic"><div class="topic-top"><span class="pill ${priorityPill(t.priority)}">${esc(t.priority)} priority</span><span class="pill">${esc(t.subject)}</span></div><h3>${esc(t.topic)}</h3><div class="meta">${esc(t.phase)} · Est. ${esc(t.estimate)} questions / ${outOf(t)}*</div><div class="topic-details"><div class="detail"><small>PREREQUISITE</small><strong>${esc(t.prereq||'Foundation basics')}</strong></div><div class="detail"><small>TREND CONFIDENCE</small><strong>${esc(t.trend)}</strong></div></div><div class="next"><b>Next step</b><br>${esc(t.next)}</div><details class="chapter-checklist" style="--p:${doneSteps/6}"><summary>Chapter checklist <span class="${doneSteps===6?'all':''}">${doneSteps}/6</span></summary><div class="readiness-steps">${READINESS_STEPS.map(([k,label])=>`<label class="${rd[k]?'done':''}"><input type="checkbox" data-ready-topic="${t.id}" data-ready-step="${k}" ${rd[k]?'checked':''}><span>${label}</span></label>`).join('')}</div><small class="muted" style="display:block;margin-top:10px;font-size:10px">Short notes apni copy mein banao; yahan sirf progress tick karo.</small></details><div class="topic-bottom"><select aria-label="Status for ${esc(t.topic)}" data-status-topic="${t.id}"><option ${st==='Not Started'?'selected':''}>Not Started</option><option ${st==='Learning'?'selected':''}>Learning</option><option ${st==='Done'?'selected':''}>Done</option><option ${st==='Revised'?'selected':''}>Revised</option></select><button class="btn soft" data-study-topic="${t.id}">Log practice +</button></div><button class="btn weak-flag ${state.weakTopics[t.id]?'flagged':''}" data-weak-topic="${t.id}" aria-pressed="${!!state.weakTopics[t.id]}">${state.weakTopics[t.id]?'★ In Weak Zone':'☆ Flag Weak Zone'}</button></article>`};
+ const cardOf=t=>{const st=getStatus(t),saved=state.statuses[t.id]||{},rd=topicReadiness(t.id),doneSteps=READINESS_STEPS.filter(([k])=>rd[k]).length;return `<article class="topic"><div class="topic-top"><span class="pill ${priorityPill(t.priority)}">${esc(t.priority)} priority</span><span class="pill">${esc(t.subject)}</span></div><h3>${esc(t.topic)}</h3><div class="meta">${esc(t.phase)} · Est. ${esc(t.estimate)} questions / ${outOf(t)}*</div><div class="topic-details"><div class="detail"><small>PREREQUISITE</small><strong>${esc(t.prereq||'Foundation basics')}</strong></div><div class="detail"><small>TREND CONFIDENCE</small><strong>${esc(t.trend)}</strong></div></div><div class="next"><b>Next step</b><br>${esc(t.next)}</div><details class="chapter-checklist" style="--p:${doneSteps/6}"><summary>Chapter checklist <span class="${doneSteps===6?'all':''}">${doneSteps}/6</span></summary><div class="readiness-steps">${READINESS_STEPS.map(([k,label])=>`<label class="${rd[k]?'done':''}"><input type="checkbox" data-ready-topic="${t.id}" data-ready-step="${k}" ${rd[k]?'checked':''}><span>${label}</span></label>`).join('')}</div><small class="muted" style="display:block;margin-top:10px;font-size:10px">Make short notes in your notebook; only tick progress here.</small></details><div class="topic-bottom"><select aria-label="Status for ${esc(t.topic)}" data-status-topic="${t.id}"><option ${st==='Not Started'?'selected':''}>Not Started</option><option ${st==='Learning'?'selected':''}>Learning</option><option ${st==='Done'?'selected':''}>Done</option><option ${st==='Revised'?'selected':''}>Revised</option></select><button class="btn soft" data-study-topic="${t.id}">Log practice +</button></div><button class="btn weak-flag ${state.weakTopics[t.id]?'flagged':''}" data-weak-topic="${t.id}" aria-pressed="${!!state.weakTopics[t.id]}">${state.weakTopics[t.id]?'★ In Weak Zone':'☆ Flag Weak Zone'}</button></article>`};
  const byId={};list.forEach(t=>byId[t.id]=t);
  container.querySelectorAll('.topic[data-tid]').forEach(el=>{if(!el.dataset.un&&el.offsetHeight)topicH[el.dataset.tid]=el.offsetHeight});
  if(topicObs){topicObs.disconnect();topicObs=null}
@@ -1622,7 +1627,7 @@ function syncExamUI(){
   document.querySelectorAll('select option').forEach(o=>{const v=o.value||o.textContent;if(v==='Computer'||v==='Typing/Skill'){o.hidden=mts;o.disabled=mts}});
   document.querySelectorAll('select').forEach(s=>{const o=s.options[s.selectedIndex];if(o&&o.disabled){const f=[...s.options].find(x=>!x.disabled);if(f)s.value=f.value||f.textContent}});
   const ti=document.getElementById('testNameInput');if(ti)ti.placeholder='e.g. '+ex.short+' 2024 Shift 2 PYQ';
-  const mn=document.getElementById('markNote');if(mn)mn.textContent=mts?'Score estimate (MTS): +3 per sahi. Maths/Reasoning sectional me galat par 0, English/GA sectional me galat par -1. Full mock me Session-I me negative nahi hota, isliye estimate thoda kam aa sakta hai. Official notification se pattern check karo.':'Default score estimate: +2 correct, −0.5 wrong, 0 unattempted. Check the current official exam notice for the applicable pattern.';
+  const mn=document.getElementById('markNote');if(mn)mn.textContent=mts?'Score estimate (MTS): +3 per correct. Maths/Reasoning sectional: 0 per wrong, English/GA sectional: -1 per wrong. In a full mock Session-I has no negative marking, so the estimate may be slightly low. Check the pattern in the official notification.':'Default score estimate: +2 correct, −0.5 wrong, 0 unattempted. Check the current official exam notice for the applicable pattern.';
   const en=document.getElementById('examNote');
   if(en)en.textContent=mts?'SSC MTS view: Paper has Session 1 (Maths 20 + Reasoning 20) and Session 2 (English 25 + General Awareness 25). There is no Tier-II, Computer or Typing test, so those are hidden. Havaldar posts may also have a separate PET/PST. Priorities are indicative, PYQ-informed guidance, not guaranteed weightage; cross-check the official SSC notification.':'SSC CHSL view: Tier-I plus Tier-II (Computer Knowledge, Skill/Typing Test) chapters are included.';
 }
@@ -1748,7 +1753,7 @@ async function signIn(){
   var f=await init(),p=new f.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await f.auth.signInWithPopup(f.au,p)}
   catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){await f.auth.signInWithRedirect(f.au,p);return}throw e}
- }catch(e){var t=errText(e);if(t)toast(t);setStatus(t||'Login cancel hua',!!t)}
+ }catch(e){var t=errText(e);if(t)toast(t);setStatus(t||'Login cancelled',!!t)}
  if(btn)btn.disabled=false;
 }
 async function signOut(){
@@ -1818,7 +1823,7 @@ function view(){
  }else{
   var nm=user.displayName||user.email||'Account',ini=esc(nm.charAt(0).toUpperCase());
   body.innerHTML='<div class="cl-user">'+(user.photoURL?'<img class="cl-av" alt="" referrerpolicy="no-referrer" src="'+esc(user.photoURL)+'">':'<span class="cl-av">'+ini+'</span>')+'<div><strong>'+esc(nm)+'</strong><small>'+esc(user.email||'')+'</small></div></div><div class="cl-status'+(msgErr?' err':'')+'" id="clStatus">'+esc(msg||'Syncing…')+'</div><div class="cl-actions"><button class="btn primary" id="clNow" type="button">Sync now</button><button class="btn" id="clOut" type="button">Sign out</button></div>';
-  document.getElementById('clNow').onclick=function(){push().then(function(){toast(msgErr?msg:'Sync ho gaya')})};
+  document.getElementById('clNow').onclick=function(){push().then(function(){toast(msgErr?msg:'Synced')})};
   document.getElementById('clOut').onclick=signOut;
  }
 }
@@ -1848,7 +1853,7 @@ view();boot();
 /* PrepSpace offline layer: service worker, safe auto-update, offline badge, persistent storage */
 (function(){
   var secure=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
-  /* storage ko browser se delete hone se bachao (offline data safe rahe) */
+  /* keep the browser from deleting storage (offline data stays safe) */
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
 
   /* offline / back-online badge */
@@ -1865,7 +1870,7 @@ view();boot();
 
   if(!("serviceWorker" in navigator)||!secure)return;
   var hadController=!!navigator.serviceWorker.controller,pendingReload=false;
-  /* naya version aaye to tabhi reload karo jab app background me ho (form beech me na toote) */
+  /* reload for a new version only when the app is in the background (so forms are not interrupted) */
   navigator.serviceWorker.addEventListener("controllerchange",function(){
     if(!hadController){hadController=true;return}
     if(document.visibilityState==="hidden")location.reload();else pendingReload=true;
@@ -2450,15 +2455,15 @@ function check(){var q=run.qs[run.i],i=$('px6A');if(!i)return;var v=parseFloat(S
 function nextQ(){run.i++;run.fb=null;draw()}
 function endDrill(){var r=run,t=T(),sec=Math.round((Date.now()-r.t0)/1000),n=r.qs.length,prev=t.drills.filter(function(d){return d.type===r.type}).pop();
  t.drills.push({date:today(),type:r.type,n:n,ok:r.ok,sec:sec});t.drills=t.drills.slice(-80);persist();FX.fire('success');
- ov().innerHTML=top(n,n)+sum(r.ok+'/'+n,'Correct · '+Math.round(r.ok/n*100)+'%',mmss(sec)+' total · '+(sec/n).toFixed(1)+'s per question'+(prev?'<br>Pichhli baar: '+prev.ok+'/'+prev.n+' in '+mmss(prev.sec):'')+(r.miss?'<br>Galat wale agli baar pehle aayenge.':''))}
-function startCards(){var t=T(),q=shuf(t.cards.filter(function(c){return c.due<=today()&&(!sel.rk||sel.rk==='All'||c.kind===sel.rk)})).slice(0,20).map(function(c){return c.id});if(!q.length){toast('Is category me abhi koi card due nahi hai');return}run={kind:'cards',q:q,i:0,ok:0,miss:0,show:false};draw()}
+ ov().innerHTML=top(n,n)+sum(r.ok+'/'+n,'Correct · '+Math.round(r.ok/n*100)+'%',mmss(sec)+' total · '+(sec/n).toFixed(1)+'s per question'+(prev?'<br>Pichhli baar: '+prev.ok+'/'+prev.n+' in '+mmss(prev.sec):'')+(r.miss?'<br>Missed ones will come first next time.':''))}
+function startCards(){var t=T(),q=shuf(t.cards.filter(function(c){return c.due<=today()&&(!sel.rk||sel.rk==='All'||c.kind===sel.rk)})).slice(0,20).map(function(c){return c.id});if(!q.length){toast('No cards are due in this category right now');return}run={kind:'cards',q:q,i:0,ok:0,miss:0,show:false};draw()}
 function ansCard(g){var c=state.train.cards.find(function(x){return x.id===run.q[run.i]});if(c){var b0=c.box||0;if(g===2)c.box=Math.min(b0+1,4);else if(g===1)c.box=b0;else c.box=0;c.due=addD(today(),g===2?[1,3,7,14,30][c.box]:g===1?[1,2,4,8,16][c.box]:1)}g?run.ok++:run.miss++;persist();run.i++;run.show=false;draw()}
 function endCards(){var r=run;FX.fire('success');ov().innerHTML=top(r.q.length,r.q.length)+sum(r.ok+'/'+(r.ok+r.miss),'Remembered','Missed cards kal dobara aayenge.')}
 var PASS=['Regular practice builds speed and accuracy together. Type slowly at first, keep your eyes on the text, and let your fingers learn the keys. Speed will follow once mistakes become rare.','A good exam day begins the night before. Sleep early, keep your documents ready, and reach the centre with time to spare. A calm mind solves questions faster than a rushed one.','The Staff Selection Commission conducts examinations for many government posts across the country. Candidates should read each notice carefully and prepare a plan for every section.','Reading newspapers every day improves vocabulary, general awareness and typing speed. Note down new words, revise them in the evening, and use them in your own sentences.','Accuracy matters more than speed in a typing test. Every wrong word costs marks, so correct habits are worth building now. Keep your wrists relaxed and your posture straight.'];
 function startType(){run={kind:'type',p:PASS[R(0,PASS.length-1)],t0:0};draw()}
 function endType(){clearInterval(iv);var r=run,s=$('px6T').value,P=r.p,ok=0;for(var i=0;i<s.length&&i<P.length;i++)if(s[i]===P[i])ok++;
  var el=Math.min(60,(Date.now()-r.t0)/1000)/60,wpm=Math.round(ok/5/Math.max(el,.1)),acc=s.length?Math.round(ok/s.length*100):0;T().typing.push({date:today(),wpm:wpm,acc:acc});T().typing=T().typing.slice(-40);persist();FX.fire('success');
- ov().innerHTML=top(1,1)+sum(wpm+' WPM','Accuracy '+acc+'%','Typing test me accuracy zyada zaroori hai. Pehle accuracy 95%+ karo, phir speed badhao.')}
+ ov().innerHTML=top(1,1)+sum(wpm+' WPM','Accuracy '+acc+'%','Accuracy matters more in a typing test. Get to 95%+ accuracy first, then build speed.')}
 /* study timer */
 function tStart(){var d=sel.min*60,s=sel.sub,tp=sel.top||(TOPICS.find(function(x){return x.subject===s})||{}).topic;T().timer={start:Date.now(),dur:d,end:Date.now()+d*1000,subject:s,topic:tp,act:sel.act};persist();hub()}
 function tStop(save_){var t=T(),m=t.timer;if(!m)return;var sec=Math.min(m.dur,Math.round((Date.now()-m.start)/1000));t.timer=null;
@@ -2468,7 +2473,7 @@ function tick(){var m=T().timer;if(m){var left=Math.round((m.end-Date.now())/100
 setInterval(tick,1000);
 function notify(t,b){try{if(window.Notification&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'./icon.png'})}).catch(function(){new Notification(t,{body:b})});else new Notification(t,{body:b})}}catch(e){}}
 function remCheck(){var r=T().rem;if(!r.on||!window.Notification||Notification.permission!=='granted'||r.last===today())return;var n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);if(hm<r.time)return;r.last=today();persist();
- if(state.sessions.some(function(x){return x.date===today()}))return;var due=dueMistakesNow().length,cd=T().cards.filter(function(c){return c.due<=today()}).length;notify('PrepSpace · aaj ka log baaki hai',(due?due+' mistake reviews due. ':'')+(cd?cd+' flashcards due. ':'')+'Ek focused block karke log karo.')}
+ if(state.sessions.some(function(x){return x.date===today()}))return;var due=dueMistakesNow().length,cd=T().cards.filter(function(c){return c.due<=today()}).length;notify('PrepSpace · today’s log is pending',(due?due+' mistake reviews due. ':'')+(cd?cd+' flashcards due. ':'')+'Do one focused block and log it.')}
 /* weekly report */
 function rep(){var ds=days(7),S=state.sessions.filter(function(x){return ds.indexOf(x.date)>-1}),hr=0,q=0,c=0;S.forEach(function(x){hr+=Number(x.hours||0);q+=Number(x.questions||0);c+=Number(x.correct||0)});
  var Ts=state.tests.filter(function(x){return ds.indexOf(x.date)>-1&&Number(x.attempted)>0}),ta=Ts.length?Math.round(Ts.reduce(function(a,x){return a+x.correct/x.attempted*100},0)/Ts.length):null,
@@ -2489,12 +2494,12 @@ function hub(){var v=$('view-train');if(!v)return;var t=T(),due=t.cards.filter(f
  sh=function(a,b,p){return '<div class="section-head"><div><h2>'+a+'</h2><p>'+b+'</p></div>'+(p||'')+'</div>'};
  var tm=mt?'<div class="px6-big" id="px6Tm">'+mmss((mt.end-Date.now())/1000)+'</div><p class="muted" style="text-align:center;margin:0 0 12px">'+esc(mt.subject)+' · '+esc(mt.topic||'')+'</p><div class="px6-2"><button class="btn" data-a="tcancel">Cancel</button><button class="btn primary" data-a="tstop">Stop &amp; save</button></div>':'<div class="px6-2"><select class="px6-f" id="px6Sub" style="margin:0">'+subs+'</select><select class="px6-f" id="px6Act" style="margin:0">'+['Concept learning','Basic practice','PYQs','Revision'].map(function(a){return '<option'+(a===sel.act?' selected':'')+'>'+a+'</option>'}).join('')+'</select><select class="px6-f full" id="px6Top" style="margin:0">'+tops+'</select></div><div class="px5-chips" style="margin:12px 0 0">'+[25,45,60,90].map(function(m){return chip('tmin',m,sel.min===m,m+' min')}).join('')+'</div><button class="btn px6-go" style="margin-top:10px" data-a="tgo">Start timer</button>';
  var rem=t.rem,np=window.Notification?Notification.permission:'unsupported';
- v.innerHTML='<div class="card px6-hero"><div class="px6-row"><div><h3>Speed drill</h3><p>Aaj ka workout · '+sel.n+' questions · about '+Math.round(sel.n*15/60)+' min</p></div><span class="pill amber">'+psIcon('flame')+' '+stk()+'</span></div>'+wk()+'<div class="px5-chips">'+tys.map(function(x){return chip('ty',x[0],sel.ty===x[0],x[1])}).join('')+'</div><div class="px5-chips">'+[10,20,30].map(function(n){return chip('cnt',n,sel.n===n,n+' Q')}).join('')+'</div><button class="btn px6-go" data-a="go">▶ Start drill</button>'+(last?'<div class="px6-lab">Recent drills</div>'+last:'')+'</div>'
+ v.innerHTML='<div class="card px6-hero"><div class="px6-row"><div><h3>Speed drill</h3><p>Today’s workout · '+sel.n+' questions · about '+Math.round(sel.n*15/60)+' min</p></div><span class="pill amber">'+psIcon('flame')+' '+stk()+'</span></div>'+wk()+'<div class="px5-chips">'+tys.map(function(x){return chip('ty',x[0],sel.ty===x[0],x[1])}).join('')+'</div><div class="px5-chips">'+[10,20,30].map(function(n){return chip('cnt',n,sel.n===n,n+' Q')}).join('')+'</div><button class="btn px6-go" data-a="go">▶ Start drill</button>'+(last?'<div class="px6-lab">Recent drills</div>'+last:'')+'</div>'
  +'<div class="card">'+sh('Vocab &amp; CA flashcards','Spaced revision: 1, 3, 7, 14, 30 days','<span class="pill '+(due?'amber':'green')+'">'+due+' due</span>')+'<div class="px5-chips" style="margin:0 0 10px">'+['All','Vocab','Current Affairs','Fact / Formula'].map(function(k){return '<button class="'+((sel.rk||'All')===k?'on':'')+'" data-a="rk" data-v="'+k+'">'+k+'</button>'}).join('')+'</div><button class="btn px6-go" data-a="review"'+(due?'':' disabled')+'>Review due cards</button><div class="px6-lab">Add a card</div><select class="px6-f" id="px6K"><option>Vocab</option><option>Current Affairs</option><option>Fact / Formula</option></select><input class="px6-f" id="px6F" placeholder="Front: word / question"><textarea class="px6-f" id="px6B" rows="2" placeholder="Back: meaning, synonym, answer"></textarea><input class="px6-f" id="px6X" placeholder="Example sentence / synonym / antonym (optional)"><button class="btn" style="width:100%;margin-top:10px" data-a="addcard">Save card</button>'+cl+'</div>'
- +'<div class="card">'+sh('Study timer','Stop karte hi session apne aap log ho jaata hai','<span class="pill purple">Auto log</span>')+tm+'</div>'
- +(EXAM==='chsl'?'<div class="card">'+sh('Typing practice','60 seconds · WPM aur accuracy','<span class="pill purple">Best '+best+' WPM</span>')+'<button class="btn px6-go" data-a="typing">Start typing test</button>'+tl+'</div>':'')
+ +'<div class="card">'+sh('Study timer','The session is logged automatically when you stop','<span class="pill purple">Auto log</span>')+tm+'</div>'
+ +(EXAM==='chsl'?'<div class="card">'+sh('Typing practice','60 seconds · WPM and accuracy','<span class="pill purple">Best '+best+' WPM</span>')+'<button class="btn px6-go" data-a="typing">Start typing test</button>'+tl+'</div>':'')
  +'<div class="card">'+sh('Weekly report','Last 7 days')+rp+trendHtml()+'<button class="btn" style="width:100%;margin-top:12px" data-a="copyrep">Copy report</button></div>'
- +'<div class="card">'+sh('Daily reminder','Aaj ka log na hua to notification','<span class="pill '+(rem.on?'green':'')+'">'+(rem.on?'On':'Off')+'</span>')+'<div class="px6-2"><input class="px6-f" type="time" id="px6RT" value="'+rem.time+'" style="margin:0"><button class="btn" data-a="remtog">'+(rem.on?'Turn off':'Turn on')+'</button></div><p class="muted" style="font-size:12px;line-height:1.6;margin:10px 0 0">'+(np==='unsupported'?'Is browser me notifications supported nahi.':np==='denied'?'Notification permission blocked hai. Browser settings me allow karo.':'App open ya recently open ho tab chalta hai. Background push ke liye server chahiye, jo is file me nahi hai.')+'</p></div>'}
+ +'<div class="card">'+sh('Daily reminder','A notification if you have not logged today','<span class="pill '+(rem.on?'green':'')+'">'+(rem.on?'On':'Off')+'</span>')+'<div class="px6-2"><input class="px6-f" type="time" id="px6RT" value="'+rem.time+'" style="margin:0"><button class="btn" data-a="remtog">'+(rem.on?'Turn off':'Turn on')+'</button></div><p class="muted" style="font-size:12px;line-height:1.6;margin:10px 0 0">'+(np==='unsupported'?'Notifications are not supported in this browser.':np==='denied'?'Notification permission is blocked. Allow it in browser settings.':'Works while the app is open or was recently open. Background push needs a server, which this file does not have.')+'</p></div>'}
 /* home card + mock analysis */
 function home(){var an=$('pxCountdown');if(!an)return;var el=$('px6Home');if(!el){el=document.createElement('div');el.id='px6Home';el.className='card';an.insertAdjacentElement('afterend',el)}
  var h='<div class="px6-row"><div><h3>Daily Workout</h3><p>'+sel.n+' questions · about '+Math.round(sel.n*15/60)+' min</p></div><span class="pill amber">'+psIcon('flame')+' '+stk()+'</span></div>'+wk()+'<button class="btn px6-go" data-a="quick">▶ Start workout</button>';if(el.__h!==h){el.__h=h;el.innerHTML=h}}
@@ -2502,7 +2507,7 @@ function mock(){var an=$('px5Tests');if(!an)return;var el=$('px6Mock');if(!el){e
  var ts=state.tests.filter(function(x){return Number(x.attempted)>0}),by={},wr=0,neg=0;
  ts.forEach(function(x){var w=x.attempted-x.correct,m=markScheme(x.type,x.subject)[1];wr+=w;neg+=w*m;if(x.subject&&x.subject!=='All subjects'){var b=by[x.subject]||(by[x.subject]={a:0,c:0,m:0,q:0});b.a+=x.attempted;b.c+=x.correct;b.q+=x.attempted;b.m+=Number(x.minutes||0)}});
  var rows=Object.keys(by).map(function(s){var b=by[s],p=Math.round(b.c/b.a*100),sp=b.m?Math.round(b.m*60/b.q)+'s/Q':'time not logged';return '<div class="px5-row"><b>'+esc(subjectName(s))+'</b><em>'+p+'% · '+sp+'</em><div class="bar"><span style="width:'+p+'%"></span></div></div>'}).join('');
- var h='<div class="section-head"><div><h2>Mock analysis</h2><p>Marks kahan ja rahe hain</p></div><span class="pill purple">Auto</span></div>'+(ts.length?'<div class="px6-2"><div class="px6-li"><span>Wrong answers<small>all tests</small></span><b>'+wr+'</b></div><div class="px6-li"><span>Marks lost to negatives<small>estimate</small></span><b>−'+(Math.round(neg*10)/10)+'</b></div></div>'+(rows?'<div class="px5-sub">Subject accuracy &amp; speed</div><div class="px5-rows">'+rows+'</div>':'<p class="muted" style="font-size:12px">Subject-wise analysis ke liye sectional tests log karo.</p>'):'<div class="empty">Tests log karo, phir yahan subject-wise accuracy, speed aur negative marks ka analysis dikhega.</div>');
+ var h='<div class="section-head"><div><h2>Mock analysis</h2><p>Where your marks are going</p></div><span class="pill purple">Auto</span></div>'+(ts.length?'<div class="px6-2"><div class="px6-li"><span>Wrong answers<small>all tests</small></span><b>'+wr+'</b></div><div class="px6-li"><span>Marks lost to negatives<small>estimate</small></span><b>−'+(Math.round(neg*10)/10)+'</b></div></div>'+(rows?'<div class="px5-sub">Subject accuracy &amp; speed</div><div class="px5-rows">'+rows+'</div>':'<p class="muted" style="font-size:12px">Log sectional tests for subject-wise analysis.</p>'):'<div class="empty">Log tests to see subject-wise accuracy, speed and negative-mark analysis here.</div>');
  if(el.__h!==h){el.__h=h;el.innerHTML=h}}
 /* wiring */
 var main=document.querySelector('main.main');if(main&&!$('view-train')){var s=document.createElement('section');s.className='view';s.id='view-train';main.appendChild(s)}
@@ -2523,18 +2528,18 @@ var _g=go;go=function(v){var r=_g.apply(this,arguments);try{if(v==='train')hub()
 
 /* Practice v2 — stats strip, tabs, weak-spot drill, accuracy by type, quick reference */
 sel.tab='drill';
-function startWeak(){var w=T().weak,ks=Object.keys(w);if(!ks.length){toast('Abhi koi weak question nahi hai');return}run={kind:'drill',type:'weak',qs:shuf(ks).slice(0,20).map(function(k){return{q:k,a:w[k].a,t:w[k].t}}),i:0,ok:0,miss:0,t0:Date.now(),fb:null};draw()}
+function startWeak(){var w=T().weak,ks=Object.keys(w);if(!ks.length){toast('No weak questions yet');return}run={kind:'drill',type:'weak',qs:shuf(ks).slice(0,20).map(function(k){return{q:k,a:w[k].a,t:w[k].t}}),i:0,ok:0,miss:0,t0:Date.now(),fb:null};draw()}
 function refCard(){var sq='',cu='',fr='';for(var i=1;i<=50;i++)sq+='<span>'+i+'² = '+i*i+'</span>';for(i=1;i<=30;i++)cu+='<span>'+i+'³ = '+i*i*i+'</span>';
  var FR=[[2,'50'],[3,'33',1,3,'33.33'],[4,'25'],[5,'20'],[6,'16',2,3,'16.66'],[7,'14',2,7,'14.28'],[8,'12',1,2,'12.50'],[9,'11',1,9,'11.11'],[10,'10'],[11,'9',1,11,'9.09'],[12,'8',1,3,'8.33'],[13,'7',9,13,'7.69'],[14,'7',1,7,'7.14'],[15,'6',2,3,'6.66'],[16,'6',1,4,'6.25'],[17,'5',15,17,'5.88'],[18,'5',5,9,'5.55'],[19,'5',5,19,'5.26'],[20,'5']];
  fr='<div class="px7-tw"><table class="px7-ft"><thead><tr><th>Fraction</th><th>Percentage Equivalent</th></tr></thead><tbody>'+FR.map(function(r){var v=r.length>2?r[1]+'<span class="px7-mf"><i>'+r[2]+'</i><i>'+r[3]+'</i></span>% = '+r[4]+' %':r[1]+' %';return '<tr><td>1/'+r[0]+'</td><td>'+v+'</td></tr>'}).join('')+'</tbody></table></div>';
  var d=function(t,g){return '<details class="px7-ref"><summary>'+t+'</summary><div class="px7-g">'+g+'</div></details>'};
- return '<div class="section-head"><div><h2>Quick reference</h2><p>Calculation speed ke liye yaad rakho</p></div></div>'+d('Squares 1–50',sq)+d('Cubes 1–30',cu)+'<details class="px7-ref"><summary>Fraction → %</summary>'+fr+'</details>'+fx()}
+ return '<div class="section-head"><div><h2>Quick reference</h2><p>Memorise these for calculation speed</p></div></div>'+d('Squares 1–50',sq)+d('Cubes 1–30',cu)+'<details class="px7-ref"><summary>Fraction → %</summary>'+fr+'</details>'+fx()}
 function trendHtml(){var t=T(),td=today(),m={},i,mx=1,h='';t.drills.forEach(function(d){var o=m[d.date]||(m[d.date]={n:0,ok:0});o.n+=d.n;o.ok+=d.ok});
  var acc=function(a,b){var n=0,k=0;for(var j=a;j<=b;j++){var o=m[addD(td,-j)];if(o){n+=o.n;k+=o.ok}}return n?Math.round(k/n*100):null};
  for(i=13;i>=0;i--){var o=m[addD(td,-i)];if(o&&o.n>mx)mx=o.n}
  for(i=13;i>=0;i--){var d=addD(td,-i),o=m[d]||{n:0,ok:0},p=o.n?Math.round(o.ok/o.n*100):0;h+='<i title="'+d+': '+o.n+' Q, '+p+'%" class="'+(o.n?(p>=80?'g':p>=60?'a':'r'):'')+'" style="height:'+Math.max(4,Math.round(o.n/mx*100))+'%"></i>'}
  var a1=acc(0,6),a0=acc(7,13),dl=a1!=null&&a0!=null?(a1-a0):null;
- return '<div class="px6-lab">Trend · last 14 days (questions/day)</div><div class="px7-tr">'+h+'</div><p class="muted" style="margin:8px 0 0">Accuracy: '+(a1==null?'–':a1+'%')+(dl==null?'':' · pichhle hafte se '+(dl>=0?'+':'')+dl+'%')+'</p>'}
+ return '<div class="px6-lab">Trend · last 14 days (questions/day)</div><div class="px7-tr">'+h+'</div><p class="muted" style="margin:8px 0 0">Accuracy: '+(a1==null?'–':a1+'%')+(dl==null?'':' · vs last week '+(dl>=0?'+':'')+dl+'%')+'</p>'}
 function enh(){var v=$('view-train');if(!v)return;var t=T(),cs=[].slice.call(v.children).filter(function(c){return c.classList.contains('card')});
  cs.forEach(function(c){var h=c.querySelector('h2,h3'),x=h?h.textContent:'';c.dataset.pt=/^Speed/.test(x)?'drill':/^Vocab/.test(x)?'cards':/^Study/.test(x)?'timer':/^Typing/.test(x)?'typing':'more'});
  var tabs=[['drill','Drill'],['tables','Tables'],['cards','Cards'],['timer','Timer']];if(cs.some(function(c){return c.dataset.pt==='typing'}))tabs.push(['typing','Typing']);tabs.push(['more','More']);
@@ -2544,17 +2549,17 @@ function enh(){var v=$('view-train');if(!v)return;var t=T(),cs=[].slice.call(v.c
  var wk=Object.keys(t.weak).length,tile=function(i,b,l){return '<div class="px7-t"><i>'+i+'</i><b>'+b+'</b><span>'+l+'</span></div>'};
  var head=document.createElement('div');head.className='px7-head';
  head.innerHTML='<div class="px7-stats">'+tile(psIcon('flame'),stk(),'Streak')+tile(psIcon('pen'),tn,'Q today')+tile(psIcon('target'),n7?Math.round(a7/n7*100)+'%':'–','7-day acc.')+tile(psIcon('warn'),wk,'Weak Qs')+'</div><div class="px7-seg" role="tablist">'+tabs.map(function(x){return '<button role="tab" class="'+(x[0]===sel.tab?'on':'')+'" data-ptab="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
- var sk=stk(),yd=t.drills.some(function(d){return d.date===addD(td,-1)});if(tn===0&&sk>0)head.insertAdjacentHTML('afterbegin','<button class="btn px7-rem" data-a="quick">'+psIcon('flame')+' '+(yd?'Aaj ka drill baaki hai — '+sk+' din ki streak':'Kal chhoot gayi! Aaj drill karo, warna '+sk+' din ki streak toot jayegi')+'</button>');
+ var sk=stk(),yd=t.drills.some(function(d){return d.date===addD(td,-1)});if(tn===0&&sk>0)head.insertAdjacentHTML('afterbegin','<button class="btn px7-rem" data-a="quick">'+psIcon('flame')+' '+(yd?'Today’s drill is pending — '+sk+'-day streak':'You missed yesterday! Drill today or your '+sk+'-day streak toot jayegi')+'</button>');
  v.insertBefore(head,v.firstChild);
  var rows=Object.keys(by).map(function(k){var b=by[k],pc=Math.round(b.ok/b.n*100);return '<div class="px5-row"><b>'+esc(LBL[k]||k)+'</b><em>'+pc+'% · '+b.n+' Q · '+(b.sec/b.n).toFixed(1)+'s/Q</em><div class="bar"><span style="width:'+pc+'%"></span></div></div>'}).join('');
  var wc=document.createElement('div');wc.className='card';wc.dataset.pt='drill';
- wc.innerHTML='<div class="section-head"><div><h2>Weak spots</h2><p>Jo galat hue, unhe dobara karo</p></div><span class="pill '+(wk?'amber':'green')+'">'+wk+' saved</span></div>'+(rows?'<div class="px5-rows">'+rows+'</div>':'<div class="empty">Drills karo, phir type-wise accuracy yahan dikhegi.</div>')+'<button class="btn px6-go" style="margin-top:12px" data-a="weak"'+(wk?'':' disabled')+'>Practise weak questions</button>';
+ wc.innerHTML='<div class="section-head"><div><h2>Weak spots</h2><p>Redo the ones you got wrong</p></div><span class="pill '+(wk?'amber':'green')+'">'+wk+' saved</span></div>'+(rows?'<div class="px5-rows">'+rows+'</div>':'<div class="empty">Do some drills to see accuracy by type here.</div>')+'<button class="btn px6-go" style="margin-top:12px" data-a="weak"'+(wk?'':' disabled')+'>Practise weak questions</button>';
  var hero=cs.filter(function(c){return c.dataset.pt==='drill'})[0];if(hero)hero.after(wc);else v.appendChild(wc);
  var goal=t.goal||40,pc=Math.min(1,tn/goal),C=213.6,cnt={};t.drills.forEach(function(d){cnt[d.date]=(cnt[d.date]||0)+d.n});
  var hm='';for(var k=27;k>=0;k--){var dd=addD(td,-k),c=cnt[dd]||0,lv=!c?0:c<goal/2?1:c<goal?2:3;hm+='<i class="l'+lv+(k===0?' now':'')+'" title="'+dd+': '+c+' Q"></i>'}
  var bl=Math.max.apply(null,[0].concat(t.drills.filter(function(d){return d.type==='blitz'}).map(function(d){return d.ok})));
  var gc=document.createElement('div');gc.className='card px7-goal';gc.dataset.pt='drill';
- gc.innerHTML='<div class="px7-gr"><svg viewBox="0 0 80 80" class="px7-ring"><circle cx="40" cy="40" r="34" fill="none" stroke-width="8" class="tr"/><circle cx="40" cy="40" r="34" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(pc*C)+' '+C+'" transform="rotate(-90 40 40)" class="fg"/></svg><div class="px7-gt"><b>'+(tn>=goal?psIcon('ok')+' Goal complete':tn+' / '+goal+' Q')+'</b><small>'+(tn>=goal?'Aaj ka target pura':(goal-tn)+' questions baaki')+'</small></div></div><div class="px5-chips" style="margin:12px 0 0">'+[20,40,60,100].map(function(n){return '<button class="'+(n===goal?'on':'')+'" data-a="px7g" data-v="'+n+'">'+n+' Q/day</button>'}).join('')+'</div><div class="px6-lab">Last 28 days</div><div class="px7-hm">'+hm+'</div><button class="btn px7-blitz" data-a="px7b"><span>'+psIcon('bolt')+' Blitz · 60 sec</span><small>'+(bl?'Best '+bl:'Jitne ho sake utne')+'</small></button>';
+ gc.innerHTML='<div class="px7-gr"><svg viewBox="0 0 80 80" class="px7-ring"><circle cx="40" cy="40" r="34" fill="none" stroke-width="8" class="tr"/><circle cx="40" cy="40" r="34" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(pc*C)+' '+C+'" transform="rotate(-90 40 40)" class="fg"/></svg><div class="px7-gt"><b>'+(tn>=goal?psIcon('ok')+' Goal complete':tn+' / '+goal+' Q')+'</b><small>'+(tn>=goal?'Today’s target done':(goal-tn)+' questions left')+'</small></div></div><div class="px5-chips" style="margin:12px 0 0">'+[20,40,60,100].map(function(n){return '<button class="'+(n===goal?'on':'')+'" data-a="px7g" data-v="'+n+'">'+n+' Q/day</button>'}).join('')+'</div><div class="px6-lab">Last 28 days</div><div class="px7-hm">'+hm+'</div><button class="btn px7-blitz" data-a="px7b"><span>'+psIcon('bolt')+' Blitz · 60 sec</span><small>'+(bl?'Best '+bl:'As many as you can')+'</small></button>';
  if(hero)hero.after(gc);else v.appendChild(gc);
  var rc=document.createElement('div');rc.className='card';rc.dataset.pt='more';rc.innerHTML=refCard();
  var m1=cs.filter(function(c){return c.dataset.pt==='more'})[0];if(m1)v.insertBefore(rc,m1);else v.appendChild(rc);
@@ -2577,16 +2582,16 @@ function parseImp(txt){var rows=[],seen={},dup=0,bad=0,first=true;T().cards.forE
   f=f.trim();b=b.trim();if(first&&/^(front|word|question|term)$/i.test(f)&&/^(back|meaning|answer|definition)$/i.test(b)){first=false;return}first=false;
   if(!f||!b){bad++;return}var k=f.toLowerCase();if(seen[k]){dup++;return}seen[k]=1;rows.push({f:f,b:b})});
  return{rows:rows.slice(0,500),dup:dup,bad:bad,cut:Math.max(0,rows.length-500)}}
-function pvHtml(r){return '<div class="px6-li"><span><b>'+r.rows.length+'</b> cards ready<small>'+r.dup+' duplicate skip · '+r.bad+' line samajh nahi aayi'+(r.cut?' · '+r.cut+' limit se bahar (max 500)':'')+'</small></span></div>'+r.rows.slice(0,3).map(function(x){return '<div class="px6-li"><span>'+esc(x.f)+'<small>'+esc(x.b)+'</small></span></div>'}).join('')}
+function pvHtml(r){return '<div class="px6-li"><span><b>'+r.rows.length+'</b> cards ready<small>'+r.dup+' duplicate skip · '+r.bad+' lines not understood'+(r.cut?' · '+r.cut+' over the limit (max 500)':'')+'</small></span></div>'+r.rows.slice(0,3).map(function(x){return '<div class="px6-li"><span>'+esc(x.f)+'<small>'+esc(x.b)+'</small></span></div>'}).join('')}
 function pv(){var r=parseImp(sel.imp||''),e=$('px7Pv'),b=document.querySelector('[data-a="px7imp"]');if(e)e.innerHTML=r.rows.length||r.dup||r.bad?pvHtml(r):'';if(b){b.disabled=!r.rows.length;b.textContent=r.rows.length?'Import '+r.rows.length+' cards':'Import cards'}}
-function impHtml(){return '<div class="section-head px7-tog" data-a="px7tog" role="button" tabindex="0" aria-expanded="'+(sel.impOpen?'true':'false')+'" style="cursor:pointer;margin-bottom:0"><div><h2>Bulk import</h2><p>Ek saath bahut saare cards add karo</p></div><span style="display:flex;align-items:center;gap:8px"><span class="pill purple">Paste / CSV</span><span class="px7-chev" aria-hidden="true">'+(sel.impOpen?'▲':'▼')+'</span></span></div><div id="px7Body" style="margin-top:12px"'+(sel.impOpen?'':' hidden')+'><textarea class="px6-f px7-ta" id="px7I" rows="6" spellcheck="false" placeholder="abate | to reduce&#10;benevolent | kind-hearted&#10;Ek line = ek card (front | back)">'+esc(sel.imp||'')+'</textarea><p class="muted" style="font-size:12px;line-height:1.6;margin:8px 0 0">Separator: <b>|</b>, tab, <b>;</b>, <b>-</b> ya comma. Excel/Sheets se do column copy karke seedha paste bhi chalega.</p><div class="px6-2"><select class="px6-f" id="px7K" style="margin:0">'+['Vocab','Current Affairs','Fact / Formula'].map(function(k){return '<option'+(k===sel.ik?' selected':'')+'>'+k+'</option>'}).join('')+'</select><label class="btn" style="display:grid;place-items:center;margin:0;cursor:pointer">Choose file<input type="file" id="px7F" accept=".csv,.txt,.tsv,text/plain,text/csv" hidden></label></div><div id="px7Pv"></div><button class="btn px6-go" style="margin-top:12px" data-a="px7imp" disabled>Import cards</button></div>'}
+function impHtml(){return '<div class="section-head px7-tog" data-a="px7tog" role="button" tabindex="0" aria-expanded="'+(sel.impOpen?'true':'false')+'" style="cursor:pointer;margin-bottom:0"><div><h2>Bulk import</h2><p>Add many cards at once</p></div><span style="display:flex;align-items:center;gap:8px"><span class="pill purple">Paste / CSV</span><span class="px7-chev" aria-hidden="true">'+(sel.impOpen?'▲':'▼')+'</span></span></div><div id="px7Body" style="margin-top:12px"'+(sel.impOpen?'':' hidden')+'><textarea class="px6-f px7-ta" id="px7I" rows="6" spellcheck="false" placeholder="abate | to reduce&#10;benevolent | kind-hearted&#10;One line = one card (front | back)">'+esc(sel.imp||'')+'</textarea><p class="muted" style="font-size:12px;line-height:1.6;margin:8px 0 0">Separator: <b>|</b>, tab, <b>;</b>, <b>-</b> or comma. You can also paste two columns straight from Excel/Sheets.</p><div class="px6-2"><select class="px6-f" id="px7K" style="margin:0">'+['Vocab','Current Affairs','Fact / Formula'].map(function(k){return '<option'+(k===sel.ik?' selected':'')+'>'+k+'</option>'}).join('')+'</select><label class="btn" style="display:grid;place-items:center;margin:0;cursor:pointer">Choose file<input type="file" id="px7F" accept=".csv,.txt,.tsv,text/plain,text/csv" hidden></label></div><div id="px7Pv"></div><button class="btn px6-go" style="margin-top:12px" data-a="px7imp" disabled>Import cards</button></div>'}
 function px7Toggle(h){sel.impOpen=!sel.impOpen;var b=$('px7Body');if(b)b.hidden=!sel.impOpen;h.setAttribute('aria-expanded',sel.impOpen?'true':'false');var c=h.querySelector('.px7-chev');if(c)c.textContent=sel.impOpen?'▲':'▼';if(sel.impOpen&&b&&b.scrollIntoView)setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'nearest'})},50)}
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-a="px7tog"]');if(h)px7Toggle(h)});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.a==='px7tog'){e.preventDefault();px7Toggle(e.target)}});
 document.addEventListener('input',function(e){if(e.target.id==='px7I'){sel.imp=e.target.value;pv()}});
-document.addEventListener('change',function(e){var i=e.target.id;if(i==='px7K')sel.ik=e.target.value;else if(i==='px7F'&&e.target.files[0]){var f=e.target.files[0],fr=new FileReader();fr.onload=function(){sel.imp=String(fr.result||'').replace(/^\uFEFF/,'');var t=$('px7I');if(t)t.value=sel.imp;pv();toast('File load ho gayi')};fr.readAsText(f);e.target.value=''}});
+document.addEventListener('change',function(e){var i=e.target.id;if(i==='px7K')sel.ik=e.target.value;else if(i==='px7F'&&e.target.files[0]){var f=e.target.files[0],fr=new FileReader();fr.onload=function(){sel.imp=String(fr.result||'').replace(/^\uFEFF/,'');var t=$('px7I');if(t)t.value=sel.imp;pv();toast('File loaded')};fr.readAsText(f);e.target.value=''}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a="px7imp"]');if(!b||b.disabled)return;var r=parseImp(sel.imp||''),t=T(),n=Date.now();if(!r.rows.length)return;
- r.rows.forEach(function(x,i){t.cards.push({id:String(n)+'_'+i,kind:sel.ik,front:x.f,back:x.b,box:0,due:today()})});persist();sel.imp='';sel.impOpen=false;toast(r.rows.length+' cards import ho gaye');hub()});
+ r.rows.forEach(function(x,i){t.cards.push({id:String(n)+'_'+i,kind:sel.ik,front:x.f,back:x.b,box:0,due:today()})});persist();sel.imp='';sel.impOpen=false;toast(r.rows.length+' cards imported');hub()});
 var _hub=hub;hub=function(){_hub.apply(this,arguments);try{enh()}catch(e){console.warn('px7',e)}};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ptab],[data-a="weak"],[data-a="px7g"],[data-a="px7b"]');if(!b||b.disabled)return;var a=b.dataset.a;if(b.dataset.ptab){sel.tab=b.dataset.ptab;hub()}else if(a==='weak')startWeak();else if(a==='px7b')startBlitz();else{T().goal=+b.dataset.v;persist();hub()}});
 /* ===== Learn: Tables 1-30, MCQ Quiz, Formulas ===== */
@@ -2598,7 +2603,7 @@ LBL.tbl='Table practice';LBL.t30='Tables 21\u201330';
 sel.tn=12;sel.tt=false;sel.tr={};
 function tblHtml(){var n=sel.tn,l=T().tl||{},c=Object.keys(l).length,g='',r='',i;for(i=1;i<=30;i++)g+='<button class="'+(i===n?'on':'')+(l[i]?' ok':'')+'" data-a="tbn" data-v="'+i+'">'+i+'</button>';
  for(i=1;i<=20;i++)r+='<div class="tb-r"><span>'+n+' '+X+' '+i+'</span>'+(sel.tt&&!sel.tr[i]?'<button data-a="tbr" data-v="'+i+'">?</button>':'<b>= '+n*i+'</b>')+'</div>';
- return '<div class="section-head"><div><h2>Tables 1\u201330</h2><p>Number chuno, yaad karo, phir test karo</p></div><span class="pill '+(c>=30?'green':'purple')+'">'+c+'/30 yaad</span></div><div class="tb-g">'+g+'</div><div class="px6-lab">Table of '+n+'</div><div class="tb-t">'+r+'</div><div class="px5-chips" style="margin:12px 0 0"><button class="'+(sel.tt?'on':'')+'" data-a="tbt">Self-test (jawab chhupao)</button><button class="'+(l[n]?'on':'')+'" data-a="tbl">'+(l[n]?'\u2713 Yaad hai':'Yaad ho gaya?')+'</button></div><button class="btn px6-go" style="margin-top:10px" data-a="tbq">\u25b6 Quiz: table of '+n+'</button>'}
+ return '<div class="section-head"><div><h2>Tables 1\u201330</h2><p>Pick a number, memorise it, then test yourself</p></div><span class="pill '+(c>=30?'green':'purple')+'">'+c+'/30 memorised</span></div><div class="tb-g">'+g+'</div><div class="px6-lab">Table of '+n+'</div><div class="tb-t">'+r+'</div><div class="px5-chips" style="margin:12px 0 0"><button class="'+(sel.tt?'on':'')+'" data-a="tbt">Self-test (jawab chhupao)</button><button class="'+(l[n]?'on':'')+'" data-a="tbl">'+(l[n]?'\u2713 Memorised':'Memorised it?')+'</button></div><button class="btn px6-go" style="margin-top:10px" data-a="tbq">\u25b6 Quiz: table of '+n+'</button>'}
 function extra(v){var a=document.createElement('div');a.className='card';a.dataset.pt='tables';a.innerHTML=tblHtml();v.appendChild(a)}
 function fx(){var P=[];for(var i=2;i<=100;i++){for(var j=2;j*j<=i&&i%j;j++);if(j*j>i)P.push(i)}
  return '<details class="px7-ref"><summary>Primes up to 100</summary><div class="px7-g" style="grid-template-columns:repeat(5,1fr)">'+P.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></details>'}
@@ -2701,7 +2706,7 @@ html{scroll-behavior:auto}html,body{overflow-x:clip}
 .tb-r b{color:var(--hi)}.tb-r button{border:0;background:var(--gl);color:var(--at);border-radius:8px;min-width:44px;font-weight:800;padding:3px 10px}
 </style>
 <script id="ps-backstack">
-/* PrepSpace back-stack: phone ka Back / swipe-back app ki tarah pichle step par jaye, seedha band na ho.
+/* PrepSpace back-stack: phone Back / swipe-back goes to the previous step like an app instead of closing.
    Tracks: tabs (go), Practice hub sub-tabs, confirm dialogs, "More" sheet, Drill, Practice runner. */
 (function(){
  if(!window.history||!history.pushState||typeof go!=='function')return;
@@ -2768,7 +2773,7 @@ html{scroll-behavior:auto}html,body{overflow-x:clip}
   if(st.k==='guard'){                                  /* at the root: press Back twice to exit */
    if(armed){armed=false;clearTimeout(armT);history.back();return}
    armed=true;armT=setTimeout(function(){armed=false},2200);
-   say('Exit karne ke liye ek baar aur Back dabao');
+   say('Press Back once more to exit');
    history.pushState(S('view',{v:curV,t:curT()}),'');return}
   if(st.k==='view')restore(st)});
 
@@ -2893,5 +2898,69 @@ html body .msheet-grid button:active{transform:none}
 <script>
 /* keep app portrait (works in installed PWA / fullscreen) */
 try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(function(){})}catch(e){}
+</script>
+<style>
+#dayRevision .dr-bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin:0 0 14px}
+#dayRevision .dr-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .35s}
+#dayRevision .dr{position:relative;overflow:hidden;display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--bd);border-radius:18px;margin-top:8px;cursor:pointer}
+#dayRevision .dr input{flex:0 0 22px;width:22px;height:22px;margin:2px 0 0}
+#dayRevision .dr-main{flex:1;min-width:0}
+#dayRevision .dr-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+#dayRevision .dr-top strong{font-size:15px}
+#dayRevision .dr-tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--gl);color:var(--at)}
+#dayRevision .dr-line{margin-top:8px;font-size:12.5px;line-height:1.45}
+#dayRevision .dr-line b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#dayRevision .dr.done{opacity:.55}
+#dayRevision summary{cursor:pointer;margin-top:14px;padding:10px 0;font-size:13px;font-weight:800;color:var(--at)}
+</style>
+<script id="ps-day-revision">
+(function(){
+var GAPS=[1,3,7,21],WHEN={1:'Yesterday',3:'3 days ago',7:'1 week ago',21:'3 weeks ago'};
+function at(off){var d=parseKey(today());d.setDate(d.getDate()-off);return d}
+function ext(){if(!state.ext||typeof state.ext!=='object')state.ext={};return state.ext}
+function tick(dayKey,g){return 'dr2-'+EXAM+'-'+dayKey+'-'+g}
+function content(d){
+ var key=dateKey(d),e=state.ext||{},doneAt=e.doneAt||{},legacy=e.legacy||{};
+ var lines=planForDay(planInfo(d),0).filter(function(t){return t[0].indexOf('Block ')===0&&t[2]!=='REST'}).map(function(t){var x=t[0].replace(/^Block \d+ \(.*?\) · /,''),i=x.indexOf(' — ');return i>0?[x.slice(0,i),x.slice(i+3)]:['Topic',x]});
+ var done=TOPICS.filter(function(t){return doneAt[t.id]===key&&!legacy[t.id]}).map(function(t){return t.topic});
+ var real=[];
+ state.sessions.forEach(function(x){if(x.date===key&&x.topic&&done.indexOf(x.topic)<0&&real.indexOf(x.topic)<0)real.push(x.topic)});
+ var mine=[];
+ if(done.length)mine.push(['Marked done',done.join(', ')]);
+ if(real.length)mine.push(['Study log',real.join(', ')]);
+ if(mine.length)return mine;
+ return lines.map(function(l){return ['No record · planned: '+l[0],l[1]]})}
+/* items due on the date that is `back` days ago */
+function items(back){
+ var start=parseKey(planStartKey()),base=at(back),day=Math.round((base-start)/864e5)+1,out=[];
+ GAPS.forEach(function(g){var n=day-g;if(n<1)return;var d=at(back+g),lines=content(d);if(!lines.length)return;
+  out.push({n:n,g:g,d:d,lines:lines,k:tick(dateKey(base),g)})});
+ return out}
+function row(x,label){var on=!!state.tasks[x.k];
+ return '<label class="dr'+(on?' done':'')+'"><input class="task-check" type="checkbox" data-dayrev="'+x.k+'"'+(on?' checked':'')+'><span class="dr-main"><span class="dr-top"><strong>Day '+x.n+' · '+esc(mDate(dateKey(x.d),true))+'</strong><span class="dr-tag">'+label+'</span></span>'+x.lines.map(function(l){return '<span class="dr-line" style="display:block"><b>'+esc(l[0])+'</b>'+esc(l[1])+'</span>'}).join('')+'</span></label>'}
+function render(){try{
+ var el=document.getElementById('dayRevision');if(!el)return;
+ var wasOpen=!!el.querySelector('details[open]');
+ var day=Math.round((at(0)-parseKey(planStartKey()))/864e5)+1,list=items(0),e=ext();
+ if(!e.dayRevSince)e.dayRevSince=today();
+ var done=list.filter(function(x){return state.tasks[x.k]}).length,pct=list.length?Math.round(done/list.length*100):0;
+ var missed=[];for(var b=1;b<=3;b++){if(dateKey(at(b))<e.dayRevSince)break;items(b).forEach(function(x){if(!state.tasks[x.k]){x.back=b;missed.push(x)}})}
+ var h='<div class="section-head"><div><h2>Day-wise revision</h2><p>'+(list.length?(done===list.length?'Today’s revision is complete.':done+' of '+list.length+' complete'):'What you studied 1, 3, 7 and 21 days ago.')+'</p></div><span class="pill purple">'+(day<1?'Not started':'Day '+day)+'</span></div>';
+ if(list.length)h+='<div class="dr-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+list.map(function(x){return row(x,WHEN[x.g])}).join('');
+ else h+='<div class="empty">Revision appears from Day 2 of your plan.</div>';
+ if(missed.length)h+='<details><summary>Missed · '+missed.length+' (last 3 days)</summary>'+missed.map(function(x){return row(x,x.back+' days late')}).join('')+'</details>';
+ el.innerHTML=h;
+ if(wasOpen&&el.querySelector('details'))el.querySelector('details').open=true;
+}catch(x){console.warn('day-revision',x)}}
+document.addEventListener('change',function(ev){var k=ev.target&&ev.target.getAttribute&&ev.target.getAttribute('data-dayrev');if(!k)return;state.tasks[k]=ev.target.checked;
+ try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem('prepspace_last_edit',new Date().toISOString())}catch(e){}
+ window.prepSpaceCloud&&window.prepSpaceCloud.queueSync();
+ ev.target.closest('.dr').classList.toggle('done',ev.target.checked);
+ var el=document.getElementById('dayRevision'),all=el.querySelectorAll(':scope>.dr'),n=el.querySelectorAll(':scope>.dr.done').length;
+ var bar=el.querySelector('.dr-bar'),txt=el.querySelector('.section-head p');
+ if(bar&&all.length){var pct=Math.round(n/all.length*100);bar.setAttribute('aria-valuenow',pct);bar.firstChild.style.width=pct+'%';txt.textContent=n===all.length?'Today’s revision is complete.':n+' of '+all.length+' complete'}});
+var ra=renderAll;renderAll=function(){var r=ra.apply(this,arguments);render();return r};
+render();
+})();
 </script>
 </body></html>
