@@ -1414,10 +1414,10 @@ html body .msheet-grid button:active{transform:none}
 #dayRevision summary{cursor:pointer;margin-top:14px;padding:10px 0;font-size:13px;font-weight:800;color:var(--at)}
 </style>
 <style>
-#notesGuide{margin-bottom:14px}
-#notesGuide details{border-top:1px solid var(--line,#8883)}
-#notesGuide summary{padding:12px 4px;cursor:pointer;font-weight:800;font-size:14px}
-#notesGuide ul{margin:0 0 12px;padding-left:20px;font-size:13px;line-height:1.55}
+#notesGuide,#appGuide{margin-bottom:14px}
+#notesGuide details,#appGuide details{border-top:1px solid var(--line,#8883)}
+#notesGuide summary,#appGuide summary{padding:12px 4px;cursor:pointer;font-weight:800;font-size:14px}
+#notesGuide ul,#appGuide ul{margin:0 0 12px;padding-left:20px;font-size:13px;line-height:1.55}
 #fullPlan .fp-btn{width:100%;margin-top:10px;padding:12px;border:1px solid var(--line,#8884);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
 #fullPlan details{border-top:1px solid var(--line,#8883)}
 #fullPlan summary{padding:12px 4px;cursor:pointer;font-weight:800;font-size:14px}
@@ -1467,6 +1467,7 @@ html body .msheet-grid button:active{transform:none}
 <section class="view" id="view-syllabus" data-sub="chapters">
   <div class="syl-tabs" role="tablist"><button type="button" role="tab" data-sub="chapters" aria-selected="true">Chapters</button><button type="button" role="tab" data-sub="plan" aria-selected="false">Day plan</button><button type="button" role="tab" data-sub="guide" aria-selected="false">Study guide</button></div>
   <div class="card" id="fullPlan" style="margin-bottom:14px"></div>
+  <div class="card" id="appGuide"><div class="section-head"><div><h2>How to use this app</h2><p>What to open, and when. Solving questions is what earns marks.</p></div></div><details><summary>A normal day</summary><ul><li>Open <b>Home</b>: see today’s plan and due revision.</li><li>Do each block, then tick it. Never skip MUST tasks.</li><li>Finished a chapter? Set it to <b>Done</b> in Syllabus.</li><li>Wrong question you may repeat? Add it to <b>Mistake bank</b>.</li><li>At night: tick revision and check due reviews.</li></ul></details><details><summary>Weekly</summary><ul><li><b>Saturday:</b> one sectional or weekly test, logged in Tests.</li><li><b>Sunday:</b> revise mistakes and ★ points, check next week in Day plan.</li><li><b>Sunday:</b> Settings → Export full backup.</li></ul></details><details><summary>Chapter status</summary><ul><li><b>Learning:</b> you are solving its PYQs.</li><li><b>Done:</b> about 80% correct and the method is clear. Revision starts 1, 3, 7 and 21 days later.</li><li><b>Revised:</b> revised properly at least once after Done.</li><li><b>Flag Weak Zone:</b> keeps failing. It appears above the chapters.</li></ul></details><details><summary>Practice</summary><ul><li>One speed drill a day (start with Mixed, 20 Q).</li><li>Learn 1–2 tables a day.</li><li>CHSL only: 10–15 minutes of typing daily.</li><li>Drills build speed; they do not replace topic PYQs.</li></ul></details><details><summary>Tests</summary><ul><li>This week: one short diagnostic set.</li><li>Every Saturday: one sectional test.</li><li>After about 6 weeks of study: one full mock a week, later 2–3.</li><li>Do not log daily topic PYQs as tests.</li><li>Check every wrong and guessed question afterwards.</li><li>The score is an estimate. CHSL Tier-II marking (+3 / −1) is not calculated.</li></ul></details><details><summary>Mistake bank</summary><ul><li>Only concepts, formulas or facts you may get wrong again.</li><li>Solve due reviews (1, 3, 7 days) before opening the answer.</li><li>Use Mistake revision drill on Sunday and before tests.</li></ul></details><details><summary>Settings (once)</summary><ul><li>Choose MTS or CHSL.</li><li>Set the <b>study plan start date</b> to the day you actually begin.</li><li>Add the exam date only after it is announced.</li><li>Change the daily timings to suit you.</li></ul></details><details><summary>Keep your data safe</summary><ul><li>Export a backup before opening a new copy of the app.</li><li>If data is missing, use Import backup.</li><li>Avoid the Clear and Reset buttons.</li></ul></details></div>
   <div class="card" id="notesGuide"><div class="section-head"><div><h2>How to study &amp; make notes</h2><p>Questions first, notes only from mistakes.</p></div></div><details><summary>4 steps for every topic</summary><ul><li><b>Test:</b> solve PYQs and mark the guesses.</li><li><b>Solutions:</b> open only wrong and guessed questions.</li><li><b>Notes:</b> read, look away, write one line from memory.</li><li><b>Self-test:</b> cover the answers, say them, ★ what you forget.</li></ul></details><details><summary>Pens and symbols</summary><ul><li>Blue: question side. Black: answer.</li><li>Red: only ★ and the hard part of a spelling. Green: headings and confusing pairs.</li><li>→ answer &nbsp; ≠ do not confuse &nbsp; ↑↓ rise / fall &nbsp; ∵ because</li></ul></details><details><summary>Revision (1-3-7)</summary><ul><li>Same night, then after 1 and 3 days: full page.</li><li>After 7 days: ★ items and the same wrong questions.</li><li>Sunday: all ★ of the week. After 21 days: ★ and a small test.</li></ul></details><details><summary>GA</summary><ul><li>Question word → answer, 5–6 words at most.</li><li>History: year + person. Polity: article → subject. Current affairs: separate copy, month-wise.</li><li>Add one line for the wrong option you picked.</li></ul></details><details><summary>English</summary><ul><li>Grammar: rule + 1 example.</li><li>Vocab: word → Hindi meaning ≠ opposite.</li><li>4 sections: Grammar, Vocab, Idioms / One-word, Spelling.</li></ul></details><details><summary>Maths</summary><ul><li>3 lines: what was asked → formula or trick → my mistake.</li><li>Tables, squares and cubes on one separate page.</li></ul></details><details><summary>Reasoning</summary><ul><li>Write the pattern, not the full solution.</li><li>Draw blood relation, direction and Venn questions.</li></ul></details><details><summary>When to move on</summary><ul><li>Above 80% correct and only 5–6 new facts: next topic.</li><li>Otherwise do one more set of the same topic.</li></ul></details></div>
   <div class="toolbar"><div class="search"><button type="button" class="search-icon-button" id="focusTopicSearch" aria-label="Focus chapter search" title="Search chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="topicSearch" type="text" autocomplete="off" aria-label="Search syllabus chapters and concepts" placeholder="Search a chapter or concept…"><button type="button" class="search-clear" id="clearTopicSearch" aria-label="Clear chapter search" title="Clear search" hidden>×</button></div><select id="subjectFilter" style="width:auto;min-width:130px"><option value="All">All subjects</option><option>Maths</option><option>Reasoning</option><option>English</option><option>GA</option><option>Computer</option><option>Typing/Skill</option></select><select id="phaseFilter" style="width:auto;min-width:145px"><option value="All">All phases</option><option>Phase 1 - Foundation</option><option>Phase 2 - Core Scoring</option><option>Phase 3 - Build Up</option><option>Phase 4 - Exam Ready</option></select></div>
   <div class="toolbar"><div class="filters" id="statusFilters"><button class="filter active" data-status="All">All topics</button><button class="filter" data-status="Not Started">Not started</button><button class="filter" data-status="Learning">Learning</button><button class="filter" data-status="Done">Done</button><button class="filter" data-status="Revised">Revised</button></div><span class="pill" id="topicCount">101 topics</span></div>
@@ -1503,17 +1504,17 @@ html body .msheet-grid button:active{transform:none}
   </div>
   <div class="card" style="margin-bottom:16px"><div class="section-head"><div><h2>Your next best test action</h2><p>Recommendations update from your logged sectional tests and syllabus status.</p></div><span class="pill purple">Smart analysis</span></div><div id="testInsights"><div class="empty">Log your first test to get a personalised next step.</div></div></div>
   <div class="grid split">
-    <div class="card"><div class="section-head"><div><h2>Test centre</h2><p>Log a full mock or a single-subject sectional test.</p></div></div>
+    <div class="card"><div class="section-head"><div><h2>Log a test</h2><p>Full mock or single-subject sectional.</p></div></div>
       <form id="testForm"><div class="form-grid">
         <div class="field"><label>Test type</label><select name="type"><option>Sectional</option><option>Full Mock</option></select></div>
         <div class="field"><label>Date</label><input name="date" type="date" required></div>
         <div class="field"><label>Subject (for sectional)</label><select name="subject"><option>Maths</option><option>Reasoning</option><option>English</option><option>GA</option><option>Computer</option><option>Typing/Skill</option><option>All subjects</option></select></div>
-        <div class="field"><label>Test name / set</label><input name="name" id="testNameInput" placeholder="e.g. CHSL 2024 Shift 2 PYQ" required></div>
-        <div class="field"><label>Practice source</label><select name="source"><option>PYQ — Testbook</option><option>PYQ — other source</option><option>Chapter-wise quiz</option><option>Diagnostic set</option><option>Full mock</option><option>Other</option></select></div>
+        <div class="field wide"><label>Test name / set</label><input name="name" id="testNameInput" placeholder="e.g. CHSL 2024 Shift 2 PYQ" required></div>
+        <div class="field wide"><label>Practice source</label><select name="source"><option>PYQ — Testbook</option><option>PYQ — other source</option><option>Chapter-wise quiz</option><option>Diagnostic set</option><option>Full mock</option><option>Other</option></select></div>
         <div class="field"><label>Attempted</label><input name="attempted" type="number" min="0" max="100" required></div>
         <div class="field"><label>Correct</label><input name="correct" type="number" min="0" max="100" required></div>
         <div class="field"><label>Time taken (minutes)</label><input name="minutes" type="number" min="0" max="180" placeholder="e.g. 52"></div>
-        <div class="field"><label>Target score (optional)</label><input name="target" type="number" min="0" max="300" step=".5" placeholder="e.g. 140"></div>
+        <div class="field"><label>Target (optional)</label><input name="target" type="number" min="0" max="300" step=".5" placeholder="e.g. 140"></div>
         <div class="field full"><label>Weak chapters / analysis</label><textarea name="analysis" rows="2" placeholder="What cost you marks? What will you do next?"></textarea></div>
       </div><div class="form-actions"><button class="btn primary" type="submit">Save test result ✓</button></div></form>
       <p class="muted" id="markNote" style="font-size:10px;line-height:1.5;margin:14px 0 0">Default score estimate: +2 correct, −0.5 wrong, 0 unattempted. Check the current official exam notice for the applicable pattern.</p>
@@ -1524,19 +1525,17 @@ html body .msheet-grid button:active{transform:none}
 <section class="view" id="view-mistakes">
   <div class="card" id="pxDrillCard"></div>
   <div class="grid split">
+    <div class="card"><div class="section-head"><div><h2>Revision queue</h2><p>Spaced reviews help mistakes stick better.</p></div><span class="pill amber" id="revisionCount">0 due</span></div><div id="revisionQueue"></div></div>
     <div class="card"><div class="section-head"><div><h2>Capture a mistake</h2><p>Wrong answers are data. Record the reason and fix it.</p></div><span class="pill rose">Learn loop</span></div>
       <form id="mistakeForm"><div class="form-grid">
-        <div class="field"><label>Date</label><input name="date" type="date" required></div>
+        <input name="date" type="hidden">
         <div class="field"><label>Subject</label><select name="subject"><option>Maths</option><option>Reasoning</option><option>English</option><option>GA</option><option>Computer</option><option>Typing/Skill</option></select></div>
         <div class="field full"><label>Topic</label><select name="topic" id="mistakeTopic"></select></div>
         <div class="field"><label>Mistake type</label><select name="type"><option>Concept gap</option><option>Calculation error</option><option>Misread question</option><option>Forgot fact / formula</option><option>Guess / poor elimination</option><option>Time pressure</option></select></div>
-        <div class="field"><label>Marks lost (optional)</label><input name="marks" type="number" min="0" step=".5" placeholder="0.5"></div>
-        <div class="field full"><label>What went wrong?</label><textarea name="problem" rows="2" required placeholder="Write the question or describe the error…"></textarea></div>
-        <div class="field full"><label>Correct concept / fix</label><textarea name="fix" rows="2" required placeholder="What rule, formula or reasoning fixes this?"></textarea></div>
-        <div class="field full"><label>Next action</label><input name="next" placeholder="e.g. Solve 10 similar questions tomorrow"></div>
-      </div><div class="form-actions"><button class="btn primary" type="submit">Save to mistake bank ✓</button></div></form>
+        <div class="field full"><label>Question / what went wrong?</label><textarea name="problem" rows="2" required placeholder="Write the question or describe the error…"></textarea></div>
+        <div class="field full"><label>Correct method</label><textarea name="fix" rows="2" required placeholder="What rule, formula or reasoning fixes this?"></textarea></div>
+        </div><div class="form-actions"><button class="btn primary" type="submit">Save to mistake bank ✓</button></div></form>
     </div>
-    <div class="card"><div class="section-head"><div><h2>Revision queue</h2><p>Spaced reviews help mistakes stick better.</p></div><span class="pill amber" id="revisionCount">0 due</span></div><div id="revisionQueue"></div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="section-head"><div><h2>All recorded mistakes</h2><p>Every mistake with full details. Tick each review when you can solve it again.</p></div></div><div id="mistakeTable"></div></div>
 </section>
@@ -1568,7 +1567,7 @@ html body .msheet-grid button:active{transform:none}
       <p class="fx-note" id="fxNote"></p>
     </div>
     <div class="set-label" id="set-data"><span>Data</span><small>Backup & reset</small></div>
-    <div class="card"><div class="section-head"><div><h2>Backup & data</h2><p>Local backup. Keep a safe copy even when sync is on.</p></div></div><div class="data-stats" id="dataStats"></div><div class="data-actions"><button class="btn primary" id="exportBackup">Export full backup ↓</button><label class="btn" style="margin:0;cursor:pointer">Import backup ↑<input type="file" id="importBackup" accept=".json,application/json" hidden></label><button class="btn" id="exportStudy">Study log CSV ↓</button></div><p class="fx-note">Tip: export a backup every week. Importing a backup replaces current data, so you will be asked to confirm first.</p></div>
+    <div class="card"><div class="section-head"><div><h2>Backup & data</h2><p>Local backup. Keep a safe copy even when sync is on.</p></div></div><div class="data-stats" id="dataStats"></div><div class="data-actions"><button class="btn primary" id="exportBackup">Export full backup ↓</button><label class="btn" style="margin:0;cursor:pointer">Import backup ↑<input type="file" id="importBackup" accept=".json,application/json" hidden></label><button class="btn" id="exportStudy" hidden style="display:none">Study log CSV</button></div><p class="fx-note">Tip: export a backup every week. Importing a backup replaces current data, so you will be asked to confirm first.</p></div>
     <div class="card danger-zone" style="grid-column:1/-1"><div class="section-head"><div><h2>Danger zone</h2><p>Every action here asks for confirmation, and a safety copy is kept so you can undo.</p></div><span class="dz-ico" aria-hidden="true">!</span></div><div id="dzList"></div><div class="dz-undo" id="undoBox" hidden></div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="section-head"><div><h2>About this syllabus</h2><p>Beginner-first sequence; 2027 notification pending.</p></div></div><p class="muted" style="font-size:12px;line-height:1.7">This planner is a study aid, not an official SSC publication. The 2027 CHSL notification may change the pattern or syllabus. This version maps the latest available CHSL notification used for this edit (2025); chapter-level priorities are indicative PYQ-informed study guidance, not guaranteed weightage. Computer Knowledge and Skill/Typing Test are Tier-II components; typing requirements vary by post. Cross-check the official SSC notification when the 2027 notice is released.</p><p class="muted" id="examNote" style="font-size:12px;line-height:1.7;margin-top:10px"></p><button class="btn" id="openSyllabus">Review syllabus ↗</button></div>
@@ -1881,7 +1880,7 @@ function planForDayMTS(info,dueN){
   b1=chapterBlock(1,MTS_SUBJ[dow][0]);b2=chapterBlock(2,MTS_SUBJ[dow][1]);
  }
  const vocab=dow===0?[slotRange(SL[2])+' · Vocab revision','Revise all 70 words from the week once and recheck your hard-words page.','MUST']:[slotRange(SL[2])+' · Vocab (10 new words)','English counts towards merit. 15 min: 10 new words (English + Hindi meaning, synonym, antonym, your own sentence; words from PYQs) · 10 min recall yesterday’s 10 words · 5 min quick quiz.','MUST'];
- const loop='Mistake log 10 min (5 min redo yesterday’s mistakes + 5 min write today’s'+(dueN?', '+dueN+' mistake review due':'')+') → Current Affairs 15 min (5–8 important news items of today, one line each in your CA notebook'+(dow===0?'; Sunday: recap of the week’s CA':'')+') → 5 min journal: hours, chapter, PYQ count, accuracy'+(dow===6?', test score':dow===0?', weekly review':'')+'. Keep tomorrow’s book ready.';
+ const loop='Mistake log 10 min (5 min redo yesterday’s mistakes + 5 min write today’s'+(dueN?', '+dueN+' mistake review due':'')+') → Current Affairs 15 min (5–8 important news items of today, one line each in your CA notebook'+(dow===0?'; Sunday: recap of the week’s CA':'')+') → 5 min notebook journal: hours, chapter, PYQ count, accuracy'+(dow===6?', test score':dow===0?', weekly review':'')+'. Keep tomorrow’s book ready.';
  return [
   [slotRange(SL[0])+' · Fresh up','Get up, drink water, sit at your desk, keep the phone away. If tired, do just the 3 MUST tasks (drill, vocab, close the loop) and keep your streak; the rest is bonus.','START'],
   [slotRange(SL[1])+' · Qualifying drill (Maths/Reasoning)',MTS_DRILL[dow]+'. You only need to qualify, so a small daily dose of speed + accuracy.','MUST'],
@@ -1996,7 +1995,7 @@ function renderMistakes(){
  const open=state.mistakes.filter(m=>!m.mastered);
  const due=open.filter(m=>[1,3,7].some(d=>dueReview(m,d)<=today()&&!m.reviews?.[d]));document.getElementById('revisionCount').textContent=due.length+' due';document.getElementById('revisionQueue').innerHTML=due.length?due.map(m=>`<div class="task rq"><div class="task-text"><strong>${esc(m.topic)}</strong><small>${esc(m.subject)} · ${esc(m.type)} · logged ${esc(mDate(m.date))}</small><div class="rq-detail"><b>Mistake:</b> ${esc(m.problem)}</div><div class="rq-detail"><b>Fix:</b> ${esc(m.fix)}</div></div><button class="btn soft" data-review="${m.id}">Review</button></div>`).join(''):'<div class="empty">No reviews due today. Log mistakes after practice to build your queue.</div>';
  document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{const m=state.mistakes.find(x=>x.id===b.dataset.review);const due=[1,3,7].find(d=>dueReview(m,d)<=today()&&!m.reviews?.[d]);if(due){m.reviews=m.reviews||{};m.reviews[due]=true;if([1,3,7].every(d=>m.reviews[d]))m.mastered=true;save();toast('Revision marked complete')}})
- const all=state.mistakes.slice().reverse().sort((a,b)=>(a.mastered?1:0)-(b.mastered?1:0));document.getElementById('mistakeTable').innerHTML=all.length?`<div class="mgrid">${all.map(m=>{const n=[1,3,7].filter(d=>m.reviews?.[d]).length,marks=Number(m.marks||0);return `<article class="mcard ${m.mastered?'mastered':''}"><header class="mc-head"><div><strong>${esc(m.topic)}</strong><span>${esc(m.subject)} · ${esc(mDate(m.date))}</span></div><span class="pill rose">${esc(m.type)}</span></header><div class="mc-chips"><span class="chip ${m.mastered?'ok':'warn'}">${m.mastered?'✓ Mastered':'Needs review'}</span><span class="chip">${n}/3 reviews</span>${marks>0?`<span class="chip bad">−${esc(marks)} marks</span>`:''}</div><div class="mc-block"><small>What went wrong</small><p>${esc(m.problem)}</p></div><div class="mc-block fix"><small>Correct concept / fix</small><p>${esc(m.fix)}</p></div>${m.next?`<div class="mc-block next"><small>Next action</small><p>${esc(m.next)}</p></div>`:''}<footer class="mc-foot"><div class="mc-reviews">${[1,3,7].map(d=>{const dd=dueReview(m,d),ov=!m.reviews?.[d]&&dd<=today()&&!m.mastered;return `<label class="rv ${m.reviews?.[d]?'done':''} ${ov?'due':''}"><input type="checkbox" data-mreview="${m.id}" data-day="${d}" ${m.reviews?.[d]?'checked':''}><span><b>${d}d</b><em>${m.reviews?.[d]?'done':ov?'due now':esc(mDate(dd,true))}</em></span></label>`}).join('')}</div><button class="btn soft mc-master" data-master="${m.id}">${m.mastered?'↺ Move back to review':'Mark mastered ✓'}</button></footer></article>`}).join('')}</div>`:'<div class="empty">Your mistake bank is empty. Add mistakes from practice or mock analysis.</div>';
+ const all=state.mistakes.slice().reverse().sort((a,b)=>(a.mastered?1:0)-(b.mastered?1:0));document.getElementById('mistakeTable').innerHTML=all.length?`<div class="mgrid">${all.map(m=>{const n=[1,3,7].filter(d=>m.reviews?.[d]).length,marks=Number(m.marks||0);return `<article class="mcard ${m.mastered?'mastered':''}" data-subj="${esc(m.subject)}"><header class="mc-head"><div><strong>${esc(m.topic)}</strong><span>${esc(m.subject)} · ${esc(mDate(m.date))}</span></div><span class="pill rose">${esc(m.type)}</span></header><div class="mc-chips"><span class="chip ${m.mastered?'ok':'warn'}">${m.mastered?'✓ Mastered':'Needs review'}</span><span class="chip">${n}/3 reviews</span>${marks>0?`<span class="chip bad">−${esc(marks)} marks</span>`:''}</div><div class="mc-block"><small>What went wrong</small><p>${esc(m.problem)}</p></div><div class="mc-block fix"><small>Correct concept / fix</small><p>${esc(m.fix)}</p></div>${m.next?`<div class="mc-block next"><small>Next action</small><p>${esc(m.next)}</p></div>`:''}<footer class="mc-foot"><div class="mc-reviews">${[1,3,7].map(d=>{const dd=dueReview(m,d),ov=!m.reviews?.[d]&&dd<=today()&&!m.mastered;return `<label class="rv ${m.reviews?.[d]?'done':''} ${ov?'due':''}"><input type="checkbox" data-mreview="${m.id}" data-day="${d}" ${m.reviews?.[d]?'checked':''}><span><b>${d}d</b><em>${m.reviews?.[d]?'done':ov?'due now':esc(mDate(dd,true))}</em></span></label>`}).join('')}</div><button class="btn soft mc-master" data-master="${m.id}">${m.mastered?'↺ Move back to review':'Mark mastered ✓'}</button><div class="mc-acts"><button type="button" data-medit="${m.id}">Edit</button><button type="button" class="del" data-mdel="${m.id}">Delete</button></div></footer></article>`}).join('')}</div>`:'<div class="empty">Your mistake bank is empty. Add mistakes from practice or mock analysis.</div>';
  document.querySelectorAll('[data-mreview]').forEach(el=>el.onchange=()=>{const m=state.mistakes.find(x=>x.id===el.dataset.mreview);m.reviews=m.reviews||{};m.reviews[el.dataset.day]=el.checked;if([1,3,7].every(d=>m.reviews[d]))m.mastered=true;else if(!el.checked)m.mastered=false;save()});
  document.querySelectorAll('[data-master]').forEach(b=>b.onclick=()=>{const m=state.mistakes.find(x=>x.id===b.dataset.master);m.mastered=!m.mastered;save();toast(m.mastered?'Marked mastered':'Moved back to review')});
 }
@@ -2543,7 +2542,7 @@ function renderStreak(){var el=$('hdStreak');if(!el)return;var set={};state.sess
 /* ---- drill card ---- */
 function openMist(){return state.mistakes.filter(function(m){return !m.mastered})}
 function renderDrillCard(){var el=$('pxDrillCard');if(!el)return;var o=openMist(),due=o.filter(function(m){return [1,3,7].some(function(d){return dueReview(m,d)<=today()&&!(m.reviews&&m.reviews[d])})}).length;
- setHTML('pxDrillCard','<div class="px-drill-row"><div><div class="section-head" style="margin:0"><div><h2>Flashcard drill</h2></div><span class="pill rose">Active recall</span></div><p>'+(o.length?o.length+' cards ready · '+due+' revisions due. Get a card right twice in a row to master it.':'No open mistakes yet. Log mistakes after practice and they will appear here.')+'</p></div><button class="btn primary" data-px-drill'+(o.length?'':' disabled')+'>Start drill</button></div>')}
+ setHTML('pxDrillCard','<div class="px-drill-row"><div><div class="section-head" style="margin:0"><div><h2>Mistake revision drill</h2></div><span class="pill rose">Active recall</span></div><p>'+(o.length?o.length+(o.length===1?' card':' cards')+' ready · '+due+(due===1?' revision':' revisions')+' due. Get a card right twice in a row to master it.':'No open mistakes yet. Log mistakes after practice and they will appear here.')+'</p></div><button class="btn primary" data-px-drill'+(o.length?'':' disabled')+'>Start drill</button></div>')}
 function setHTML(id,h){if(cache[id]===h)return;var el=$(id);if(!el)return;cache[id]=h;el.innerHTML=h}
 function render(){try{var e=sync();renderCountdown(e);renderRevision(e);renderDrillCard();renderExamSetting(e);renderStreak()}catch(x){console.warn('exam-boost',x)}}
 /* ---- drill session ---- */
@@ -2684,7 +2683,7 @@ function tick(){var m=T().timer;if(m){var left=Math.round((m.end-Date.now())/100
 setInterval(tick,1000);
 function notify(t,b){try{if(window.Notification&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'./icon.png'})}).catch(function(){new Notification(t,{body:b})});else new Notification(t,{body:b})}}catch(e){}}
 function remCheck(){var r=T().rem;if(!r.on||!window.Notification||Notification.permission!=='granted'||r.last===today())return;var n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);if(hm<r.time)return;r.last=today();persist();
- if(state.sessions.some(function(x){return x.date===today()}))return;var due=dueMistakesNow().length,cd=T().cards.filter(function(c){return c.due<=today()}).length;notify('PrepSpace · today’s log is pending',(due?due+' mistake reviews due. ':'')+(cd?cd+' flashcards due. ':'')+'Do one focused block and log it.')}
+ var td=today(),has=function(a){return (a||[]).some(function(x){return x.date===td})};if(has(state.sessions)||has(state.tests)||has(state.mistakes)||has(T().drills))return;var due=dueMistakesNow().length;notify('PrepSpace · today’s study is pending',(due?due+' mistake reviews due. ':'')+'Do one focused block.')}
 /* weekly report */
 function rep(){var ds=days(7),S=state.sessions.filter(function(x){return ds.indexOf(x.date)>-1}),hr=0,q=0,c=0;S.forEach(function(x){hr+=Number(x.hours||0);q+=Number(x.questions||0);c+=Number(x.correct||0)});
  var Ts=state.tests.filter(function(x){return ds.indexOf(x.date)>-1&&Number(x.attempted)>0}),ta=Ts.length?Math.round(Ts.reduce(function(a,x){return a+x.correct/x.attempted*100},0)/Ts.length):null,
@@ -2707,7 +2706,7 @@ function hub(){var v=$('view-train');if(!v)return;var t=T(),due=t.cards.filter(f
  var rem=t.rem,np=window.Notification?Notification.permission:'unsupported';
  v.innerHTML='<div class="card px6-hero"><div class="px6-row"><div><h3>Speed drill</h3><p>Today’s workout · '+sel.n+' questions · about '+Math.round(sel.n*15/60)+' min</p></div><span class="pill amber">'+psIcon('flame')+' '+stk()+'</span></div>'+wk()+'<div class="px5-chips">'+tys.map(function(x){return chip('ty',x[0],sel.ty===x[0],x[1])}).join('')+'</div><div class="px5-chips">'+[10,20,30].map(function(n){return chip('cnt',n,sel.n===n,n+' Q')}).join('')+'</div><button class="btn px6-go" data-a="go">▶ Start drill</button>'+(last?'<div class="px6-lab">Recent drills</div>'+last:'')+'</div>'
  +(EXAM==='chsl'?'<div class="card">'+sh('Typing practice','60 seconds · WPM and accuracy','<span class="pill purple">Best '+best+' WPM</span>')+'<button class="btn px6-go" data-a="typing">Start typing test</button>'+tl+'</div>':'')
- +'<div class="card">'+sh('Daily reminder','A notification if you have not logged today','<span class="pill '+(rem.on?'green':'')+'">'+(rem.on?'On':'Off')+'</span>')+'<div class="px6-2"><input class="px6-f" type="time" id="px6RT" value="'+rem.time+'" style="margin:0"><button class="btn" data-a="remtog">'+(rem.on?'Turn off':'Turn on')+'</button></div><p class="muted" style="font-size:12px;line-height:1.6;margin:10px 0 0">'+(np==='unsupported'?'Notifications are not supported in this browser.':np==='denied'?'Notification permission is blocked. Allow it in browser settings.':'Works while the app is open or was recently open. Background push needs a server, which this file does not have.')+'</p></div>'}
+ +'<div class="card">'+sh('Daily reminder','A notification if you have not practised today','<span class="pill '+(rem.on?'green':'')+'">'+(rem.on?'On':'Off')+'</span>')+'<div class="px6-2"><input class="px6-f" type="time" id="px6RT" value="'+rem.time+'" style="margin:0"><button class="btn" data-a="remtog">'+(rem.on?'Turn off':'Turn on')+'</button></div><p class="muted" style="font-size:12px;line-height:1.6;margin:10px 0 0">'+(np==='unsupported'?'Notifications are not supported in this browser.':np==='denied'?'Notification permission is blocked. Allow it in browser settings.':'Works while the app is open or was recently open. Background push needs a server, which this file does not have.')+'</p></div>'}
 /* home card + mock analysis */
 function home(){var an=$('pxCountdown');if(!an)return;var el=$('px6Home');if(!el){el=document.createElement('div');el.id='px6Home';el.className='card';an.insertAdjacentElement('afterend',el)}
  var h='<div class="px6-row"><div><h3>Daily Workout</h3><p>'+sel.n+' questions · about '+Math.round(sel.n*15/60)+' min</p></div><span class="pill amber">'+psIcon('flame')+' '+stk()+'</span></div>'+wk()+'<button class="btn px6-go" data-a="quick">▶ Start workout</button>';if(el.__h!==h){el.__h=h;el.innerHTML=h}}
@@ -2948,7 +2947,7 @@ function ext(){if(!state.ext||typeof state.ext!=='object')state.ext={};return st
 function tick(dayKey,g){return 'dr2-'+EXAM+'-'+dayKey+'-'+g}
 function content(d){
  var key=dateKey(d),e=state.ext||{},doneAt=e.doneAt||{},legacy=e.legacy||{};
- var lines=planForDay(planInfo(d),0).filter(function(t){return t[0].indexOf('Block ')===0&&t[2]!=='REST'}).map(function(t){var x=t[0].replace(/^Block \d+ \(.*?\) · /,''),i=x.indexOf(' — ');return i>0?[x.slice(0,i),x.slice(i+3)]:['Topic',x]});
+ var lines=planForDay(planInfo(d),0).filter(function(t){return t[0].indexOf('Block ')===0&&t[2]!=='REST'}).map(function(t){var x=t[0].replace(/^Block \d+ \(.*?\) · /,''),i=x.indexOf(' — ');return i>0?[x.slice(0,i),x.slice(i+3)]:['',x]});
  var done=TOPICS.filter(function(t){return doneAt[t.id]===key&&!legacy[t.id]}).map(function(t){return t.topic});
  var real=[];
  state.sessions.forEach(function(x){if(x.date===key&&x.topic&&done.indexOf(x.topic)<0&&real.indexOf(x.topic)<0)real.push(x.topic)});
@@ -2956,7 +2955,7 @@ function content(d){
  if(done.length)mine.push(['Marked done',done.join(', ')]);
  if(real.length)mine.push(['Study log',real.join(', ')]);
  if(mine.length)return mine;
- return lines.map(function(l){return ['No record · planned: '+l[0],l[1]]})}
+ return lines.map(function(l){return ['Planned'+(l[0]?' · '+l[0]:''),l[1]]})}
 /* items due on the date that is `back` days ago */
 function items(back){
  var start=parseKey(planStartKey()),base=at(back),day=Math.round((base-start)/864e5)+1,out=[];
@@ -3061,8 +3060,8 @@ new MutationObserver(workout).observe(dash,{childList:true,subtree:true});
 .syl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:14px;border-radius:16px;background:var(--card);border:1px solid var(--bd)}
 .syl-tabs button{border:0;border-radius:12px;padding:11px 4px;background:transparent;color:var(--mu);font:800 13px/1.2 inherit;font-family:inherit;cursor:pointer}
 .syl-tabs button[aria-selected="true"]{background:var(--gold);color:var(--on)}
-#view-syllabus[data-sub="chapters"]>#fullPlan,#view-syllabus[data-sub="chapters"]>#notesGuide{display:none!important}
-#view-syllabus[data-sub="plan"]>:not(.syl-tabs):not(#fullPlan),#view-syllabus[data-sub="guide"]>:not(.syl-tabs):not(#notesGuide){display:none!important}
+#view-syllabus[data-sub="chapters"]>#fullPlan,#view-syllabus[data-sub="chapters"]>#notesGuide,#view-syllabus[data-sub="chapters"]>#appGuide,#view-syllabus[data-sub="plan"]>#appGuide{display:none!important}
+#view-syllabus[data-sub="plan"]>:not(.syl-tabs):not(#fullPlan),#view-syllabus[data-sub="guide"]>:not(.syl-tabs):not(#notesGuide):not(#appGuide){display:none!important}
 #fullPlan .fp-btn{display:none}
 #view-syllabus>#px5Syl{display:none!important}
 #view-syllabus>#readinessSummary{padding:14px 16px!important}
@@ -3075,6 +3074,8 @@ html body *,html body *:before,html body *:after{-webkit-backdrop-filter:none!im
 html body .mobile-nav,html body #tb,html body .sidebar{background:var(--card)!important}
 html body .eyebrow:before,html body .focus-card:before,html body .focus-card:after,html body .focus-card .btn,html body .hh-days .btn.primary,html body .px6-go:after,html body .px6-hero:before,html body .px5-hero:before,html body #pxCountdown:before,html body .pill.amber,html body .bar>*:after{animation:none!important}
 body:before{display:none!important}
+#wzCard{margin-bottom:14px}
+#wzCard:not(:has(.weak-zone-row)),#wzCard [data-wz-practice],#wzCard [data-go]{display:none!important}
 html body .topic{contain-intrinsic-size:auto 175px!important}
 html body #tb::after{display:none!important}
 </style>
@@ -3117,6 +3118,135 @@ sync();new MutationObserver(sync).observe(c,{childList:true,characterData:true,s
 </style>
 <script id="ps-slim">
 /* Study sessions and Progress are removed from the app: never drawn or opened */
-renderStudy=function(){};renderInsights=function(){};
+renderStudy=function(){};renderInsights=function(){renderWeakZones()};
+(function(){var l=document.getElementById('weakZoneList'),r=document.getElementById('readinessSummary');if(!l||!r)return;var c=l.closest('.card');c.id='wzCard';r.parentNode.insertBefore(c,r);renderWeakZones()})();
 </script>
+<script id="ps-mistake-subject">
+(function(){
+var tb=document.getElementById('mistakeTable'),form=document.getElementById('mistakeForm');if(!tb||!form)return;
+form.addEventListener('submit',function(){form.querySelector('[name="date"]').value=today()},true);
+var cur='',bar=document.createElement('div');bar.id='mbSubj';bar.className='px5-chips';
+var note=document.createElement('div');note.className='empty';note.textContent='No mistakes in this subject for this filter.';
+tb.parentNode.insertBefore(bar,tb);tb.parentNode.insertBefore(note,tb.nextSibling);
+function apply(){
+ var shown=0,cards=tb.querySelectorAll('.mcard');
+ cards.forEach(function(c){c.hidden=!!cur&&c.dataset.subj!==cur;var f=tb.dataset.f;if(!c.hidden&&(!f||(f==='done')===c.classList.contains('mastered')))shown++});
+ note.hidden=!cards.length||shown>0;
+}
+function build(){
+ var subs=[].filter.call(form.querySelector('[name="subject"]').options,function(o){return !o.hidden&&o.value!=='Typing/Skill'}).map(function(o){return o.value});
+ if(subs.indexOf(cur)<0)cur='';
+ bar.textContent='';
+ [''].concat(subs).forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v||'All subjects';if(v===cur)b.className='on';b.onclick=function(){cur=v;build()};bar.appendChild(b)});
+ apply();
+}
+new MutationObserver(build).observe(tb,{childList:true,attributes:true,attributeFilter:['data-f']});
+build();
+})();
+</script>
+<style>#mistakeTable .mcard[hidden]{display:none!important}#mbSubj{margin:8px 0 12px}</style>
+<style>
+#mistakeTable .mc-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#mistakeTable .mc-acts button,#mbCancel{padding:11px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#mistakeTable .mc-acts .del{color:#e11d48}
+#mbCancel{width:100%;margin-top:8px}
+#mbCancel[hidden]{display:none}
+</style>
+<script id="ps-mistake-edit">
+(function(){
+var tb=document.getElementById('mistakeTable'),form=document.getElementById('mistakeForm');if(!tb||!form)return;
+var editing=null,el=form.elements,title=form.closest('.card').querySelector('h2'),btn=form.querySelector('[type="submit"]'),btnText=btn.textContent,titleText=title.textContent;
+var cancel=document.createElement('button');cancel.type='button';cancel.id='mbCancel';cancel.textContent='Cancel edit';cancel.hidden=true;btn.parentNode.insertAdjacentElement('afterend',cancel);
+function pick(sel,v){if(![].some.call(sel.options,function(o){return o.value===v})){var o=document.createElement('option');o.textContent=v;sel.appendChild(o)}sel.value=v}
+function stop(){
+ if(!editing)return;editing=null;title.textContent=titleText;btn.textContent=btnText;cancel.hidden=true;
+ form.reset();populateTopicSelect('mistakeTopic',el.namedItem('subject').value);
+}
+cancel.onclick=stop;
+form.addEventListener('reset',function(){if(editing){editing=null;title.textContent=titleText;btn.textContent=btnText;cancel.hidden=true}});
+form.addEventListener('submit',function(e){
+ if(!editing)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var m=state.mistakes.find(function(x){return x.id===editing});
+ if(m){['subject','topic','type','problem','fix'].forEach(function(k){m[k]=el.namedItem(k).value})}
+ stop();save();toast(m?'Mistake updated':'That mistake no longer exists');
+},true);
+tb.addEventListener('click',function(e){
+ var ed=e.target.closest('[data-medit]'),del=e.target.closest('[data-mdel]');
+ if(ed){
+  var m=state.mistakes.find(function(x){return x.id===ed.dataset.medit});if(!m)return;
+  editing=m.id;pick(el.namedItem('subject'),m.subject);populateTopicSelect('mistakeTopic',m.subject);pick(el.namedItem('topic'),m.topic);pick(el.namedItem('type'),m.type);
+  el.namedItem('problem').value=m.problem||'';el.namedItem('fix').value=m.fix||'';
+  title.textContent='Edit mistake';btn.textContent='Save changes ✓';cancel.hidden=false;
+  form.closest('.card').scrollIntoView({block:'start'});
+ }else if(del){
+  var id=del.dataset.mdel;
+  var ask=window.FX&&FX.confirm?FX.confirm({title:'Delete this mistake?',message:'It will be removed from the list and revision. This cannot be undone.',confirmText:'Yes, delete',danger:true}):typeof FX!=='undefined'&&FX.confirm?FX.confirm({title:'Delete this mistake?',message:'It will be removed from the list and revision. This cannot be undone.',confirmText:'Yes, delete',danger:true}):Promise.resolve(window.confirm('Delete this mistake?'));
+  ask.then(function(ok){if(!ok)return;if(editing===id)stop();state.mistakes=state.mistakes.filter(function(x){return x.id!==id});save();toast('Mistake deleted')});
+ }
+});
+})();
+</script>
+<style id="ps-polish">
+@media (max-width:760px){
+ .topbar{margin-bottom:14px}
+ .topbar h1{font-size:25px;line-height:1.2}
+ .topbar #pageSub{display:none}
+ .card{padding:16px}
+ /* Today's plan: time on its own line, text uses full width */
+ .task.has-time{position:relative;align-items:flex-start;gap:12px;padding-left:2px;padding-right:2px}
+ .task.has-time .task-check{margin-top:1px;flex:none}
+ .task.has-time .pill{position:absolute;right:0;top:12px}
+ .task.has-time .t-time{display:block;font-size:11.5px;font-weight:800;color:var(--at);margin:1px 0 4px;padding-right:74px;letter-spacing:.02em}
+ .task.has-time strong{font-size:14px}
+ .task.has-time small{margin-top:4px;line-height:1.55}
+ /* revision */
+ #dayRevision .dr-line b{text-transform:none;letter-spacing:0;font-size:11px;font-weight:700;color:var(--mu)}
+ /* tests: two fields per row */
+ #testForm .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+ #testForm .field{min-width:0;justify-content:flex-end}
+ #testForm input[type=date]{padding-left:10px;padding-right:6px;font-size:14px}
+ #testForm .field.wide,#testForm .field.full{grid-column:1/-1}
+ #testForm input,#testForm select{width:100%;min-width:0}
+ #testForm .field:has(select[name="subject"]){grid-column:1/-1}
+ /* compact stat tiles */
+ #px5Mist.hd-stats{padding:0}
+ .hd-stat{padding:10px 6px}
+ .hd-stat .hd-ico{width:28px;height:28px;margin-bottom:4px}
+}
+#view-mistakes .section-head>.pill.rose{display:none}
+</style>
+<script id="ps-polish-js">
+(function(){
+ var re=/^(?:(Block \d+)\s*\()?(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2})\)?\s*·\s*/;
+ function run(){
+  document.querySelectorAll('.task .task-text>strong:not([data-t])').forEach(function(h){
+   h.setAttribute('data-t','1');
+   var m=h.textContent.match(re);if(!m)return;
+   var t=document.createElement('span');t.className='t-time';t.textContent=m[2]+(m[1]?'  ·  '+m[1]:'');
+   h.textContent=h.textContent.slice(m[0].length);
+   h.parentNode.insertBefore(t,h);h.closest('.task').classList.add('has-time');
+  });
+ }
+ var v=document.getElementById('view-dashboard');if(!v)return;
+ new MutationObserver(run).observe(v,{childList:true,subtree:true});run();
+})();
+</script>
+<style id="ps-premium">
+/* premium finish: static depth, short transitions, only transform/filter/shadow */
+.card{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 9%,transparent),0 10px 26px -18px rgba(0,0,0,.55)}
+.btn,.iconbtn,.syl-tabs button,.filter-row button,.hd-stat,.topic,.dr,.card{transition:transform .14s ease,box-shadow .18s ease,border-color .18s ease,filter .14s ease}
+.btn.primary,.px6-go{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -10px var(--ac)}
+.btn:active,.iconbtn:active,.syl-tabs button:active,.hd-stat:active{transform:scale(.96);filter:brightness(1.08)}
+@media (hover:hover) and (pointer:fine){
+ .btn:hover,.iconbtn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+ .hd-stat:hover,.topic:hover,.dr:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 14px 30px -18px var(--ac)}
+ .card:hover{border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+ .btn:active,.iconbtn:active{transform:scale(.96)}
+}
+@media (hover:none){
+ .topic:active,.dr:active{transform:scale(.99);border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </body></html>
