@@ -3249,4 +3249,15 @@ tb.addEventListener('click',function(e){
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script id="ps-plus-context">
+/* + button: on Mistake bank it opens the mistake form, elsewhere unchanged */
+document.addEventListener('click',function(e){
+ if(!e.target.closest('#quickAdd'))return;
+ var v=document.getElementById('view-mistakes');if(!v||!v.classList.contains('active'))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var f=document.getElementById('mistakeForm');
+ (f.closest('.card')||f).scrollIntoView({block:'start'});
+ f.elements.subject.focus({preventScroll:true});
+},true);
+</script>
 </body></html>
