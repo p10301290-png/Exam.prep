@@ -1,14 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8">
+<style id="ps-boot-css">html.ps-boot{background:#f4f6fd}html.ps-boot.ps-boot-dark{background:#0a0e1f}html.ps-boot body{visibility:hidden!important}
+html.ps-still *,html.ps-still *::before,html.ps-still *::after{animation:none!important;transition:none!important}</style>
+<script id="ps-boot-js">/* show the app only once, after every style is applied */
+(function(){var h=document.documentElement,done=false;h.classList.add('ps-boot','ps-still');
+try{var t=localStorage.getItem('ps-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))h.classList.add('ps-boot-dark')}catch(e){}
+function show(){if(done)return;done=true;h.classList.remove('ps-boot','ps-boot-dark')}
+/* animations come back only when you first switch screens, so nothing replays on its own */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-view],[data-go]'))h.classList.remove('ps-still')},true);
+document.addEventListener('DOMContentLoaded',function(){setTimeout(show,80)});setTimeout(show,4000)})();</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.png" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="PrepSpace">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="application-name" content="PrepSpace">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript></noscript>
 <style id="prepspace-premium">
 /* PrepSpace — reference-matched premium UI. Ivory/ink surfaces, gold signal, hairline-gradient cards. */
 :root{color-scheme:light;--bg:#f6f3ec;--card:#fffefb;--c1:#fffdf7;--c2:#f2eee4;--tx:#15120b;--hi:#15120b;--mu:#7b7566;--bd:rgba(40,30,0,.1);--hl:rgba(255,255,255,.95);
