@@ -256,7 +256,9 @@ input[type=checkbox]{border-radius:50%;box-shadow:none}
 .exam-switch-wrap small{color:var(--mu);font-size:11px;flex:1 1 200px}
 </style>
 <title>PrepSpace — SSC CHSL Journal | Clean Start</title>
-<script>(function(){var d=document.documentElement,t="system",pl="gold";try{t=localStorage.getItem("ps-theme")||"system";pl=localStorage.getItem("ps-palette")||"gold"}catch(e){}var am=t==="amoled";if(am)t="dark";if(t==="system")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";if(["gold","sapphire","violet","rose","emerald","sunset","custom"].indexOf(pl)<0)pl="gold";d.dataset.theme=t;d.dataset.palette=pl;if(am)d.dataset.amoled="on";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=am?"#000000":t==="dark"?"#05060a":"#f6f3ec"})()</script>
+<script>/* one-time switch to the Sunrise look; other accent colours stay selectable */
+try{if(!localStorage.getItem('ps-sunrise')){localStorage.setItem('ps-palette','gold');localStorage.setItem('ps-sunrise','1')}}catch(e){}</script>
+<script>(function(){var d=document.documentElement,t="system",pl="gold";try{t=localStorage.getItem("ps-theme")||"system";pl=localStorage.getItem("ps-palette")||"gold"}catch(e){}var am=t==="amoled";if(am)t="dark";if(t==="system")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";if(["gold","sapphire","violet","rose","emerald","sunset","custom"].indexOf(pl)<0)pl="gold";d.dataset.theme=t;d.dataset.palette=pl;if(am)d.dataset.amoled="on";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=am?"#000000":t==="dark"?(pl==="gold"?"#0a0f1f":"#05060a"):(pl==="gold"?"#f3f5ff":"#f6f3ec")})()</script>
 
 <style id="fx-style">
 /* ===== Haptics, sound, confirm dialog, danger zone ===== */
@@ -1556,7 +1558,7 @@ html body .msheet-grid button:active{transform:none}
     <div class="card"><div class="section-head"><div><h2>Study preferences</h2><p>Set a realistic daily target.</p></div></div><form id="settingsForm"><div class="field"><label>Daily focused-hours target</label><input type="number" name="targetHours" min="1" max="12" step=".5" value="5"></div><div class="field" style="margin-top:14px"><label>Default question target per session</label><input type="number" name="targetQuestions" min="5" max="300" step="5" value="30"></div><div class="field" style="margin-top:14px"><label>Study plan start date</label><input type="date" name="planStart" value="2026-11-09"><small class="muted" style="display:block;margin-top:6px;font-size:12px">Week 1 is counted from the week of this date (default: Mon 9 Nov).</small></div><div class="field" style="margin-top:14px"><label>Daily schedule (set your own timings)</label><div class="slot-row slot-head"><span>Day starts</span><input type="time" id="slotStart" value="05:00" aria-label="Day start time"></div><div id="slotRows"></div><small class="muted" style="display:block;margin-top:8px;font-size:12px">Change the start time and every slot shifts with it. You can still edit each slot separately.</small><button class="cl-link" id="slotReset" type="button">Reset to default timings</button></div><div class="form-actions"><button class="btn primary" type="submit">Save preferences</button></div></form></div>
     <div class="set-label" id="set-look"><span>Look & feel</span><small>Theme, haptics & sound</small></div>
     <div class="card theme-settings"><div class="section-head"><div><h2>Appearance</h2><p>A consistent PrepSpace theme, designed for comfortable daily study.</p></div><span class="theme-preview-icon" aria-hidden="true">✦</span></div>
-      <div class="appearance-mode"><div><strong>Light / dark mode</strong><small>Switch the app appearance anytime.</small></div><button type="button" class="btn" id="themeSettingBtn"><span id="themeSettingIcon">☾</span><span id="themeSettingLabel">Switch to dark</span></button></div><div class="appearance-mode"><div><strong>Accent colour</strong><small>Choose a colour theme for the whole app. Saved on this device.</small></div></div><div class="palette-options" id="paletteOptions" role="group" aria-label="Accent colour"><button type="button" class="palette-option" data-palette="gold" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#e8c777,#a67c1c)"></span><span>Gold</span></button><button type="button" class="palette-option" data-palette="sapphire" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#4f86f5,#2a62d4)"></span><span>Sapphire</span></button><button type="button" class="palette-option" data-palette="violet" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#9a6ff5,#7c4de0)"></span><span>Violet</span></button><button type="button" class="palette-option" data-palette="rose" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#f2698f,#bb3b63)"></span><span>Rose</span></button><button type="button" class="palette-option" data-palette="emerald" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#38c08a,#1b9965)"></span><span>Emerald</span></button><button type="button" class="palette-option" data-palette="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff8059,#c2423b)"></span><span>Sunset</span></button></div>
+      <div class="appearance-mode"><div><strong>Light / dark mode</strong><small>Switch the app appearance anytime.</small></div><button type="button" class="btn" id="themeSettingBtn"><span id="themeSettingIcon">☾</span><span id="themeSettingLabel">Switch to dark</span></button></div><div class="appearance-mode"><div><strong>Accent colour</strong><small>Choose a colour theme for the whole app. Saved on this device.</small></div></div><div class="palette-options" id="paletteOptions" role="group" aria-label="Accent colour"><button type="button" class="palette-option" data-palette="gold" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffb35c,#f0552f)"></span><span>Sunrise</span></button><button type="button" class="palette-option" data-palette="sapphire" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#4f86f5,#2a62d4)"></span><span>Sapphire</span></button><button type="button" class="palette-option" data-palette="violet" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#9a6ff5,#7c4de0)"></span><span>Violet</span></button><button type="button" class="palette-option" data-palette="rose" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#f2698f,#bb3b63)"></span><span>Rose</span></button><button type="button" class="palette-option" data-palette="emerald" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#38c08a,#1b9965)"></span><span>Emerald</span></button><button type="button" class="palette-option" data-palette="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff8059,#c2423b)"></span><span>Sunset</span></button></div>
     </div>
     <div class="card fx-card" id="fxCard"><div class="section-head"><div><h2>Haptics & sound</h2><p>Tactile and audio feedback across the whole app. Saved on this device.</p></div><span class="theme-preview-icon" aria-hidden="true">◉</span></div>
       <div class="fx-row"><div><strong>Haptic feedback</strong><small>Vibration on taps, toggles, saves and errors.</small></div><button type="button" class="fx-switch" id="fxHapticsSwitch" role="switch" aria-checked="true" aria-label="Haptic feedback"><i></i></button></div>
@@ -3244,9 +3246,6 @@ tb.addEventListener('click',function(e){
  .card:hover{border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
  .btn:active,.iconbtn:active{transform:scale(.96)}
 }
-@media (hover:none){
- .topic:active,.dr:active{transform:scale(.99);border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
-}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script id="ps-plus-context">
@@ -3260,4 +3259,152 @@ document.addEventListener('click',function(e){
  f.elements.subject.focus({preventScroll:true});
 },true);
 </script>
+<style id="ps-sunrise">
+/* ===== Sunrise look: colours ===== */
+html[data-palette=gold][data-palette]{--bg:#f3f5ff;--card:#fff;--c1:#fff;--c2:#eaeeff;--tx:#121734;--mu:#586292;--bd:rgba(30,45,120,.12);--hl:rgba(255,255,255,.9);--ac:#d94a24;--ac2:#ff7a59;--at:#c93a14;--on:#2a0e05;--g:#12a672;--rgb:255,122,89;--gl:rgba(255,122,89,.14);--glow2:rgba(70,80,220,.10);--gold:linear-gradient(160deg,#ffb35c,#ff7a59 60%,#f0552f);--sh:0 14px 30px -18px rgba(30,40,120,.35)}
+html[data-theme=dark][data-palette=gold]:not([data-amoled=on]){--bg:#0a0f1f;--card:#111936;--c1:#141d3f;--c2:#1a2450;--tx:#f2f4ff;--mu:#9aa5d1;--bd:rgba(160,175,255,.14);--hl:rgba(255,255,255,.10);--ac:#ff7a59;--ac2:#ffb35c;--at:#ffb35c;--g:#3be2a5;--sh:0 18px 40px -22px rgba(0,0,0,.8)}
+html[data-theme=dark][data-palette=gold][data-amoled=on]{--tx:#f2f4ff;--mu:#9aa5d1;--bd:rgba(255,122,89,.18);--hl:rgba(255,255,255,.06);--g:#3be2a5;--gl:rgba(255,122,89,.15);--ac:#ff7a59;--ac2:#ffb35c;--at:#ffb35c;--rgb:255,122,89;--on:#2a0e05}
+html{--ga:.38;--k:1}html:not([data-theme=dark]){--k:.55}
+/* soft ambient glow behind the page (static) */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(460px 340px at 88% -50px,rgba(var(--rgb),calc(var(--ga)*var(--k)*.5)),transparent 70%),radial-gradient(380px 320px at -12% 52%,rgba(90,110,255,calc(var(--k)*.14)),transparent 70%),radial-gradient(420px 300px at 70% 108%,rgba(var(--rgb),calc(var(--ga)*var(--k)*.3)),transparent 70%)}
+html body .card,html body .topic,html body .mcard{box-shadow:0 0 0 1px rgba(var(--rgb),calc(var(--k)*.06)),0 16px 44px -22px rgba(var(--rgb),calc(var(--ga)*var(--k)))}
+html body .pill{border-radius:99px}
+/* countdown hero: glow + slow sheen (transform/opacity only) */
+html body #pxCountdown{position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(var(--rgb),.35),0 22px 60px -20px rgba(var(--rgb),calc(var(--k)*.7))}
+html body #pxCountdown::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-120%);animation:srSheen 6s ease-in-out infinite!important}
+@keyframes srSheen{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
+/* today's plan: each slot its own tile */
+html body #view-dashboard .task.has-time{background:var(--c1)!important;border:1px solid var(--bd)!important;border-radius:18px!important;margin:0 0 10px!important;padding:13px 12px 13px 16px!important;box-shadow:inset 3px 0 0 var(--ac2)!important}
+html body #view-dashboard .task.has-time .pill{right:10px;top:10px}
+html body #view-dashboard .task.has-time:active{background:rgba(var(--rgb),.14)!important;border-color:rgba(var(--rgb),.6)}
+html body .task input[type=checkbox]:checked,html body #dayRevision input[type=checkbox]:checked{background-color:var(--g);border-color:transparent}
+/* tab change: cards rise in one after another */
+@keyframes srRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+html body .view.view.active>*{animation:srRise .4s cubic-bezier(.2,.8,.2,1) backwards!important}
+html body .view.view.active>*:nth-child(2){animation-delay:.05s!important}
+html body .view.view.active>*:nth-child(3){animation-delay:.1s!important}
+html body .view.view.active>*:nth-child(n+4){animation-delay:.15s!important}
+/* bottom dock: sliding glowing pill */
+html body .mobile-nav.mobile-nav{background:linear-gradient(180deg,var(--c1),var(--card))!important;border:1px solid rgba(var(--rgb),.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 54px -18px rgba(0,0,0,.6),0 0 40px -12px rgba(var(--rgb),.35)}
+@media (prefers-reduced-motion:reduce){html body .view.view.active>*,html body #pxCountdown::after{animation:none!important}}
+</style>
+<style id="ps-colours">
+/* one colour per subject */
+html body #view-dashboard .task.has-time{box-shadow:inset 4px 0 0 var(--mc,var(--ac2))!important;background:linear-gradient(100deg,color-mix(in srgb,var(--mc,var(--ac2)) 16%,var(--c1)),var(--c1) 70%)!important;border-color:color-mix(in srgb,var(--mc,var(--ac2)) 30%,transparent)!important}
+html body #view-dashboard .task.has-time .t-time{color:color-mix(in srgb,var(--mc,var(--ac2)) 65%,var(--tx))}
+html body #view-dashboard .task.has-time .pill{background:color-mix(in srgb,var(--mc,var(--ac2)) 20%,transparent)!important;color:color-mix(in srgb,var(--mc,var(--ac2)) 60%,var(--tx))!important}
+html body .topic[data-sub-c]{box-shadow:inset 4px 0 0 var(--mc),0 16px 44px -22px var(--mc)!important;background:linear-gradient(120deg,color-mix(in srgb,var(--mc) 13%,var(--card)),var(--card) 60%)!important}
+html body .topic.topic{transition:transform .14s ease!important}
+/* chapter cards: colour = priority; subject colour stays on its label */
+html body .topic .sr-prio{background:color-mix(in srgb,var(--mc) 22%,transparent)!important;color:color-mix(in srgb,var(--mc) 62%,var(--tx))!important}
+html body .topic .sr-subj{background:color-mix(in srgb,var(--sc) 20%,transparent)!important;color:color-mix(in srgb,var(--sc) 62%,var(--tx))!important}
+html body .topic[data-sub-c=very-high]{border-color:color-mix(in srgb,var(--mc) 55%,transparent)!important;box-shadow:inset 4px 0 0 var(--mc),0 14px 36px -16px var(--mc)!important}
+html body .topic[data-sub-c=low]{box-shadow:inset 4px 0 0 var(--mc)!important;background:var(--card)!important}
+html body .topic.sr-done .sr-prio::after{content:"  ·  ✓ Done";color:var(--g,#12a672);font-weight:800}
+</style>
+<script id="ps-colours-js">
+(function(){
+ var R=[[/test|mock|sectional/i,'#e8526a'],[/revis|recall|journal|mistake|★/i,'#9a6ff5'],[/maths|calculation|table/i,'#4f86f5'],[/english|vocab/i,'#e0628f'],[/reason/i,'#17b3a8'],[/\bGA\b|GK|current|general/i,'#e89a24'],[/fresh|break|rest|sleep|meal/i,'#8a93ad']];
+ var S={maths:'#4f86f5',mathematics:'#4f86f5',english:'#e0628f',reasoning:'#17b3a8',ga:'#e89a24'};
+ function pick(t){for(var i=0;i<R.length;i++)if(R[i][0].test(t))return R[i][1];return ''}
+ function run(){
+  document.querySelectorAll('#view-dashboard .task:not([data-c])').forEach(function(e){
+   var h=e.querySelector('.task-text>strong');if(!h)return;e.setAttribute('data-c','1');
+   var c=pick(h.textContent);if(c)e.style.setProperty('--mc',c);
+  });
+  var P={'very high':'#ef4a5f',high:'#f59a23',medium:'#4f86f5',low:'#8a93ad'};
+  document.querySelectorAll('#view-syllabus .topic').forEach(function(e){
+   if(!e.hasAttribute('data-sub-c')){
+    var tags=[].slice.call(e.querySelectorAll('.pill,span'));
+    var p=tags.find(function(x){return /priority$/i.test(x.textContent.trim())});
+    if(!p)return;
+    var lv=p.textContent.trim().toLowerCase().replace(/\s*priority$/,'');
+    e.setAttribute('data-sub-c',lv.replace(' ','-'));e.style.setProperty('--mc',P[lv]||'#8a93ad');p.classList.add('sr-prio');
+    var sj=tags.find(function(x){return S[x.textContent.trim().toLowerCase()]||/^general awareness$/i.test(x.textContent.trim())});
+    if(sj){sj.classList.add('sr-subj');sj.style.setProperty('--sc',S[sj.textContent.trim().toLowerCase()]||'#e89a24')}
+   }
+   var sel=e.querySelector('select');
+   e.classList.toggle('sr-done',!!sel&&/^(done|completed|mastered|revised)$/i.test(sel.value));
+  });
+ }
+ ['view-dashboard','view-syllabus'].forEach(function(id){var v=document.getElementById(id);if(v)new MutationObserver(run).observe(v,{childList:true,subtree:true})});
+ setTimeout(run,0);
+})();
+</script>
+<style id="ps-navfx">
+/* dock: the tab itself widens and its name slides open; colour fades with it. No separate moving layer, no top line. */
+html body .mobile-nav.mobile-nav button{position:relative;isolation:isolate;overflow:hidden;gap:0!important;border-radius:99px!important;background:none!important;box-shadow:none!important;animation:none!important;transition:flex-grow .3s cubic-bezier(.3,.7,.2,1),color .3s ease,transform .12s ease!important}
+html body .mobile-nav.mobile-nav button::before{content:none!important}
+html body .mobile-nav.mobile-nav button::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;border-radius:99px;background:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);opacity:0;transition:opacity .3s ease!important}
+html body .mobile-nav.mobile-nav button.active::after{opacity:1}
+html body .mobile-nav.mobile-nav button.active{color:var(--on)!important}
+html body .mobile-nav.mobile-nav button svg{flex:none}
+html body .mobile-nav.mobile-nav button span{display:block!important;width:auto!important;max-width:0!important;margin:0!important;opacity:0!important;overflow:hidden;white-space:nowrap;transform:none!important;transition:max-width .3s cubic-bezier(.3,.7,.2,1),margin .3s cubic-bezier(.3,.7,.2,1),opacity .2s ease!important}
+html body .mobile-nav.mobile-nav button.active span{max-width:90px!important;margin-left:7px!important;opacity:1!important}
+html body .mobile-nav.mobile-nav button:active{transform:scale(.92)!important}
+#px5Tests .px5-spark.sr-one{display:none}
+@media (prefers-reduced-motion:reduce){html body .mobile-nav.mobile-nav *{transition:none!important;animation:none!important}}
+</style>
+<script id="ps-navfx-js">
+(function(){
+ /* one test only: there is no trend line to draw, so hide the empty chart */
+ var t=document.getElementById('view-tests');
+ if(t){
+  var fix=function(){var s=t.querySelector('#px5Tests .px5-spark');if(!s)return;var p=s.querySelectorAll('path')[1];s.classList.toggle('sr-one',!p||p.getAttribute('d').indexOf('L')<0)};
+  new MutationObserver(fix).observe(t,{childList:true,subtree:true});fix();
+ }
+})();
+</script>
+<style id="ps-more">
+html body .msheet .msheet-panel.msheet-panel{max-width:440px;padding:10px 14px 16px;border-radius:32px;background:linear-gradient(180deg,var(--c1),var(--card))!important;border:1px solid rgba(var(--rgb),.35)!important;box-shadow:0 24px 60px -18px rgba(0,0,0,.7),0 0 44px -14px rgba(var(--rgb),.55)!important;animation:srUp .24s cubic-bezier(.2,.9,.3,1.15)!important}
+@keyframes srUp{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+html body .msheet .msheet-title{font-size:18px;color:var(--tx);padding:2px 4px 12px}
+html body .msheet .msheet-grid.msheet-grid{grid-template-columns:1fr!important;gap:10px!important}
+html body .msheet .msheet-grid button[data-view]{--mc:#e8526a;display:grid!important;grid-template-columns:48px 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;min-height:76px;padding:13px 14px!important;border-radius:22px;text-align:left;border:1px solid color-mix(in srgb,var(--mc) 35%,transparent)!important;background:linear-gradient(110deg,color-mix(in srgb,var(--mc) 20%,var(--c1)),var(--c1) 75%)!important;transition:transform .14s ease!important}
+html body .msheet .msheet-grid button[data-view=settings]{--mc:#8a6bf0}
+html body .msheet .msheet-grid button[data-view]:active{transform:scale(.97)!important}
+html body .msheet .msheet-grid button[data-view] .mi{grid-column:1;grid-row:1/3;width:48px!important;height:48px!important;margin:0!important;border-radius:16px;background:linear-gradient(150deg,color-mix(in srgb,var(--mc) 70%,#fff),var(--mc))!important;color:#fff!important;box-shadow:0 8px 18px -8px var(--mc)}
+html body .msheet .msheet-grid button[data-view] strong{grid-column:2;grid-row:1;align-self:end;width:auto!important;font-size:15.5px;color:var(--tx)}
+html body .msheet .msheet-grid button[data-view] small{grid-column:2;grid-row:2;align-self:start;color:var(--mu)}
+html body .msheet .msheet-grid .sr-tag{grid-column:3;grid-row:1/3;display:flex;align-items:center;gap:8px;font-style:normal;font-size:11px;font-weight:800;color:var(--tx)}
+html body .msheet .sr-tag b{padding:5px 9px;border-radius:99px;background:color-mix(in srgb,var(--mc) 26%,transparent);white-space:nowrap}
+html body .msheet .sr-tag b:empty{display:none}
+html body .msheet .sr-tag::after{content:"›";font-size:22px;line-height:1;color:var(--mu)}
+</style>
+<script id="ps-more-js">
+(function(){
+ var m=document.getElementById('mobileMoreMenu');if(!m)return;
+ var tags={};
+ m.querySelectorAll('button[data-view]').forEach(function(b){var t=document.createElement('i');t.className='sr-tag';t.appendChild(document.createElement('b'));b.appendChild(t);tags[b.dataset.view]=t.firstChild});
+ function fill(){
+  if(m.hidden)return;
+  var n=(state.mistakes||[]).filter(function(x){return !x.mastered}).length;
+  if(tags.mistakes)tags.mistakes.textContent=n?n+' open':'';
+  if(tags.settings)tags.settings.textContent=String(EXAM).toUpperCase();
+ }
+ new MutationObserver(fill).observe(m,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<style id="ps-glass">
+/* real blur only on the two small floating layers; cards get a glass look without blur (no scroll lag) */
+html body .mobile-nav.mobile-nav{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 52%,transparent),color-mix(in srgb,var(--card) 66%,transparent))!important;-webkit-backdrop-filter:blur(18px) saturate(1.8)!important;backdrop-filter:blur(18px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(var(--rgb),.25),0 24px 50px -18px rgba(0,0,0,.6),0 0 34px -12px rgba(var(--rgb),.55)!important}
+html:not([data-theme=dark]) body .mobile-nav.mobile-nav{border-color:rgba(255,255,255,.9)!important}
+html body .msheet .msheet-panel.msheet-panel{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 68%,transparent),color-mix(in srgb,var(--card) 82%,transparent))!important;-webkit-backdrop-filter:blur(20px) saturate(1.7)!important;backdrop-filter:blur(20px) saturate(1.7)!important}
+html body .mobile-nav.mobile-nav button.active::before{content:none!important}
+html body #view-dashboard .card,html body #view-syllabus .card,html body #view-tests .card,html body #view-mistakes .card,html body #view-train .card,html body #view-settings .card{background-image:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 32%,transparent 60%,rgba(var(--rgb),.09))!important;border:1px solid color-mix(in srgb,#fff 14%,var(--bd))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(var(--rgb),calc(var(--k)*.08)),0 18px 44px -22px rgba(var(--rgb),calc(var(--ga)*var(--k)*1.3))!important}
+html:not([data-theme=dark]) body .view .card{border-color:rgba(255,255,255,.95)!important;box-shadow:0 0 0 1px var(--bd),0 16px 36px -22px rgba(30,40,120,.35)!important}
+</style>
+<style id="ps-calm">
+/* calmer: glow only on the countdown, Very High chapters and the chosen tab */
+html{--ga:.22}
+html body .view .card{background-image:linear-gradient(160deg,rgba(255,255,255,.04),transparent 45%)!important;box-shadow:0 10px 26px -20px rgba(0,0,0,.6)!important;border:1px solid var(--bd)!important}
+html body .view .card:hover{border-color:color-mix(in srgb,var(--ac) 35%,transparent)!important}
+html:not([data-theme=dark]) body .view .card{box-shadow:0 10px 26px -22px rgba(30,40,120,.35)!important}
+html body .view #pxCountdown.card,html body #pxCountdown{border:1px solid rgba(var(--rgb),.4)!important;box-shadow:0 18px 48px -22px rgba(var(--rgb),calc(var(--k)*.65))!important}
+html body .topic[data-sub-c]{box-shadow:inset 4px 0 0 var(--mc)!important;border-color:var(--bd)!important;background:linear-gradient(120deg,color-mix(in srgb,var(--mc) 7%,var(--card)),var(--card) 55%)!important}
+html body .topic[data-sub-c=very-high]{box-shadow:inset 4px 0 0 var(--mc),0 12px 30px -18px var(--mc)!important;border-color:color-mix(in srgb,var(--mc) 40%,transparent)!important}
+html body #view-dashboard .task.has-time{background:var(--c1)!important;border-color:var(--bd)!important}
+html body .mobile-nav.mobile-nav{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -18px rgba(0,0,0,.55)!important}
+html body .mobile-nav.mobile-nav button::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px -8px rgba(var(--rgb),.9)}
+</style>
 </body></html>
