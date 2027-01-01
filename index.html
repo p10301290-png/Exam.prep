@@ -466,6 +466,8 @@ img{-webkit-user-drag:none;user-select:none}
 
 .slot-row{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;align-items:center;margin-top:12px}
 .slot-row span{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--hi)}
+.slot-row span.slot-move{float:right;display:flex;gap:6px}.slot-move button{width:40px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--c2)}.slot-move button:disabled{opacity:.3}
+.slot-name{float:left;width:calc(100% - 150px);padding:6px 10px;border-radius:10px;border:1px solid var(--bd);background:transparent}.slot-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.slot-tools small{width:100%;color:var(--mu)}
 .slot-row input[type=time]{min-width:0;width:100%;padding:10px 12px}
 .slot-row.slot-head{grid-template-columns:1fr 140px;margin-top:2px}.slot-row.slot-head span{grid-column:auto}
 /* ===== Account & sync ===== */
@@ -1566,7 +1568,7 @@ html body .msheet-grid button:active{transform:none}
     <div class="set-label" id="set-study"><span>Study</span><small>Exam & daily targets</small></div>
     <div class="card exam-card"><div class="section-head"><div><h2>Exam</h2><p>Only the selected exam is shown across the app: syllabus, today’s plan, progress and forms.</p></div></div><div class="exam-choices" id="examChoices" role="radiogroup" aria-label="Choose exam"><button type="button" class="exam-choice" role="radio" data-exam="chsl" aria-checked="true"><b>SSC CHSL</b><small>Tier-I + Tier-II · 101 chapters<br>Computer + Typing included</small></button><button type="button" class="exam-choice" role="radio" data-exam="mts" aria-checked="false"><b>SSC MTS</b><small>GA + English first · 89 chapters<br>Maths/Reasoning qualifying only</small></button></div><small class="muted" style="display:block;margin-top:10px;font-size:12px">Progress for each exam is stored separately. Switching exams never deletes anything.</small></div>
     <div class="card" id="examDateCard"><div class="section-head"><div><h2>Exam date</h2><p>Powers the countdown and daily pace on Home.</p></div></div><div class="pxs-row"><input type="date" id="pxExamDate" class="pxs-inp" aria-label="Exam date"><button type="button" class="btn soft" data-px-cleardate>Clear</button></div><div class="pxs-note" id="pxExamNote"></div></div>
-    <div class="card"><div class="section-head"><div><h2>Study preferences</h2><p>Set a realistic daily target.</p></div></div><form id="settingsForm"><div class="field"><label>Daily focused-hours target</label><input type="number" name="targetHours" min="1" max="12" step=".5" value="5"></div><div class="field" style="margin-top:14px"><label>Default question target per session</label><input type="number" name="targetQuestions" min="5" max="300" step="5" value="30"></div><div class="field" style="margin-top:14px"><label>Study plan start date</label><input type="date" name="planStart" value="2026-11-09"><small class="muted" style="display:block;margin-top:6px;font-size:12px">Week 1 is counted from the week of this date (default: Mon 9 Nov).</small></div><div class="field" style="margin-top:14px"><label>Daily schedule (set your own timings)</label><div class="slot-row slot-head"><span>Day starts</span><input type="time" id="slotStart" value="05:00" aria-label="Day start time"></div><div id="slotRows"></div><small class="muted" style="display:block;margin-top:8px;font-size:12px">Change the start time and every slot shifts with it. You can still edit each slot separately.</small><button class="cl-link" id="slotReset" type="button">Reset to default timings</button></div><div class="form-actions"><button class="btn primary" type="submit">Save preferences</button></div></form></div>
+    <div class="card"><div class="section-head"><div><h2>Study preferences</h2><p>Set a realistic daily target.</p></div></div><form id="settingsForm"><div class="field"><label>Daily focused-hours target</label><input type="number" name="targetHours" min="1" max="12" step=".5" value="5"></div><div class="field" style="margin-top:14px"><label>Default question target per session</label><input type="number" name="targetQuestions" min="5" max="300" step="5" value="30"></div><div class="field" style="margin-top:14px"><label>Study plan start date</label><input type="date" name="planStart" value="2026-11-09"><small class="muted" style="display:block;margin-top:6px;font-size:12px">Your plan starts on this date. Saturday stays test day and Sunday stays revision day.</small></div><div class="field" style="margin-top:14px"><label>Daily schedule (set your own timings)</label><div class="slot-row slot-head"><span>Day starts</span><input type="time" id="slotStart" value="05:00" aria-label="Day start time"></div><div id="slotRows"></div><small class="muted" style="display:block;margin-top:8px;font-size:12px">Change the start time and every slot shifts with it. You can still edit each slot separately.</small><button class="cl-link" id="slotReset" type="button">Reset to default timings</button></div><div class="form-actions"><button class="btn primary" type="submit">Save preferences</button></div></form></div>
     <div class="set-label" id="set-look"><span>Look & feel</span><small>Theme, haptics & sound</small></div>
     <div class="card theme-settings"><div class="section-head"><div><h2>Appearance</h2><p>A consistent PrepSpace theme, designed for comfortable daily study.</p></div><span class="theme-preview-icon" aria-hidden="true">✦</span></div>
       <div class="appearance-mode"><div><strong>Light / dark mode</strong><small>Switch the app appearance anytime.</small></div><button type="button" class="btn" id="themeSettingBtn"><span id="themeSettingIcon">☾</span><span id="themeSettingLabel">Switch to dark</span></button></div><div class="appearance-mode"><div><strong>Accent colour</strong><small>Choose a colour theme for the whole app. Saved on this device.</small></div></div><div class="palette-options" id="paletteOptions" role="group" aria-label="Accent colour"><button type="button" class="palette-option" data-palette="gold" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffb35c,#f0552f)"></span><span>Sunrise</span></button><button type="button" class="palette-option" data-palette="sapphire" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#4f86f5,#2a62d4)"></span><span>Sapphire</span></button><button type="button" class="palette-option" data-palette="violet" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#9a6ff5,#7c4de0)"></span><span>Violet</span></button><button type="button" class="palette-option" data-palette="rose" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#f2698f,#bb3b63)"></span><span>Rose</span></button><button type="button" class="palette-option" data-palette="emerald" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#38c08a,#1b9965)"></span><span>Emerald</span></button><button type="button" class="palette-option" data-palette="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff8059,#c2423b)"></span><span>Sunset</span></button></div>
@@ -1733,10 +1735,30 @@ const fmtT=t=>{const m=t2m(t),h=Math.floor(m/60);return (h%12||12)+':'+String(m%
 function getSlots(){const sv=state&&state.prefs&&state.prefs.slots;return PLAN_SLOTS_DEFAULT.map((d,i)=>{const x=Array.isArray(sv)?sv[i]:null;return x&&TIME_RE.test(x[0])&&TIME_RE.test(x[1])&&x[0]!==x[1]?[x[0],x[1]]:d.slice()})}
 const slotRange=sl=>fmtT(sl[0])+'–'+fmtT(sl[1]);
 const slotPill=sl=>{let d=t2m(sl[1])-t2m(sl[0]);if(d<=0)d+=1440;return d===60?'1 HR':d>=60&&d%30===0?(d/60)+' HRS':d+' MIN'};
-function buildSlotRows(){
- const box=document.getElementById('slotRows');if(!box)return;const sl=getSlots();
- box.innerHTML=sl.map((x,i)=>`<div class="slot-row"><span>${SLOT_NAMES[i]}</span><input type="time" data-s="${i}" value="${x[0]}" aria-label="${SLOT_NAMES[i]} start"><input type="time" data-e="${i}" value="${x[1]}" aria-label="${SLOT_NAMES[i]} end"></div>`).join('');
- const st=document.getElementById('slotStart');if(st)st.value=sl[0][0];
+function buildSlotRows(d){
+ const box=document.getElementById('slotRows');if(!box)return;d=d||slotPrefs();box.__d=d;
+ const row=(id,name,a,b,del)=>`<div class="slot-row" data-id="${id}"><span><input class="slot-name" maxlength="40" value="${cleanName(name)}" aria-label="Slot name"><span class="slot-move"><button type="button" data-mv="-1" aria-label="Move up">▲</button><button type="button" data-mv="1" aria-label="Move down">▼</button>${del?'<button type="button" data-del aria-label="Remove slot">✕</button>':''}</span></span><input type="time" data-s="${id}" value="${a}" aria-label="Start"><input type="time" data-e="${id}" value="${b}" aria-label="End"></div>`;
+ box.innerHTML=d.slots.map((x,i)=>d.off.indexOf(i)<0?row(i,d.names[i]||SLOT_NAMES[i],x[0],x[1],i!==3&&i!==5):'').join('')
+  +d.extra.map(x=>row(x.id,x.n,x.s,x.e,true)).join('')
+  +`<div class="slot-tools" style="order:99"><button type="button" class="btn" data-add>+ Naya slot</button>${d.off.map(i=>`<button type="button" class="btn" data-back="${i}">↺ ${cleanName(d.names[i]||SLOT_NAMES[i])}</button>`).join('')}<small>Ready-made start time</small>${[['05:00','Subah 5'],['08:00','Subah 8'],['14:00','Dopahar 2'],['17:00','Shaam 5']].map(x=>`<button type="button" class="btn" data-preset="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ arrangeSlots();
+}
+function readSlotRows(){
+ const box=document.getElementById('slotRows'),o=box.__d,d={slots:o.slots.map(x=>x.slice()),names:{},off:o.off.slice(),extra:[]};
+ Object.assign(d.names,o.names);
+ box.querySelectorAll('.slot-row').forEach(r=>{
+  const id=r.dataset.id,n=cleanName(r.querySelector('.slot-name').value),a=r.querySelector('[data-s]').value,b=r.querySelector('[data-e]').value,ok=TIME_RE.test(a)&&TIME_RE.test(b)&&a!==b;
+  if(id[0]==='x'){const old=o.extra.find(x=>x.id===id);d.extra.push({id,n,s:ok?a:old.s,e:ok?b:old.e})}
+  else{if(ok)d.slots[id]=[a,b];if(n&&n!==SLOT_NAMES[id])d.names[id]=n;else delete d.names[id]}
+ });
+ return d;
+}
+function arrangeSlots(){
+ const box=document.getElementById('slotRows'),rows=[...box.querySelectorAll('.slot-row')];
+ const o=slotOrder(rows.map(r=>r.querySelector('[data-s]').value||'00:00'));
+ box.style.display='flex';box.style.flexDirection='column';
+ o.forEach((i,k)=>{rows[i].style.order=k;const b=rows[i].querySelectorAll('[data-mv]');b[0].disabled=!k;b[1].disabled=k===o.length-1});
+ const st=document.getElementById('slotStart');if(st)st.value=rows[o[0]].querySelector('[data-s]').value;box.__start=st&&st.value;
 }
 const PLAN_WK={
  maths:[['Number System','Simplification','HCF and LCM'],['Percentage','Ratio and Proportion','Average'],['Profit and Loss','Discount','Simple + Compound Interest'],['Time and Work','Time Speed Distance (part 1)','Time Speed Distance (part 2)'],['Mensuration (part 1)','Mensuration (part 2)','Basic Algebra'],['Basic Geometry','Data Interpretation','Mixed revision of weak maths chapters']],
@@ -1751,11 +1773,12 @@ const PLAN_KEY={Maths:'maths',Reasoning:'reas',English:'eng',GA:'ga'};
 function parseKey(k){const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
 function planStartKey(){const v=state&&state.prefs&&state.prefs.planStart;return /^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:PLAN_START_DEFAULT}
 function planInfo(d=new Date()){
- const s0=parseKey(planStartKey()),anchor=new Date(s0);anchor.setDate(s0.getDate()-((s0.getDay()+6)%7));
- const day0=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const s0=parseKey(planStartKey()),day0=new Date(d.getFullYear(),d.getMonth(),d.getDate());
  if(day0<s0)return {before:true,start:s0};
- const week=Math.floor(Math.round((day0-anchor)/864e5)/7)+1;
- return {before:false,week,dow:day0.getDay(),phase:week<=6?1:week<=10?2:3};
+ /* count Mon-Fri study days since the start; Saturday and Sunday keep their real day */
+ let n=0;for(const x=new Date(s0);x<=day0;x.setDate(x.getDate()+1))if(x.getDay()%6)n++;
+ const real=day0.getDay(),week=Math.floor(Math.max(0,n-1)/5)+1;
+ return {before:false,week,dow:real%6?(n-1)%5+1:real,phase:week<=6?1:week<=10?2:3};
 }
 function planForDayCHSL(info,dueN){
  const {week,dow,phase}=info,wi=week-1,SL=getSlots(),T1=slotRange(SL[3]),T2=slotRange(SL[5]),P1=slotPill(SL[3]),P2=slotPill(SL[5]);
@@ -1903,7 +1926,21 @@ function planForDayMTS(info,dueN){
   [slotRange(SL[6])+' · Close the loop (+ Current Affairs)',loop,'MUST']
  ];
 }
-function planForDay(info,dueN){return EXAM==='mts'?planForDayMTS(info,dueN):planForDayCHSL(info,dueN)}
+/* slot indexes in clock order; the day begins after the longest gap */
+function slotOrder(starts){
+ const a=starts.map((v,i)=>[t2m(v),i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+ let cut=0,max=-1;a.forEach((x,k)=>{const g=(x[0]-a[(k+a.length-1)%a.length][0]+1440)%1440;if(g>max){max=g;cut=k}});
+ return a.slice(cut).concat(a.slice(0,cut)).map(x=>x[1]);
+}
+function cleanName(v){return String(v||'').replace(/[<>&"'`]/g,'').trim().slice(0,40)}
+function slotPrefs(){const p=(state&&state.prefs)||{};return {slots:getSlots(),names:p.names||{},off:p.off||[],extra:(p.extra||[]).filter(x=>x&&TIME_RE.test(x.s)&&TIME_RE.test(x.e)&&/^x\d+$/.test(x.id))}}
+function planForDay(info,dueN){
+ const r=EXAM==='mts'?planForDayMTS(info,dueN):planForDayCHSL(info,dueN),p=slotPrefs(),st=p.slots.map(x=>x[0]);
+ r.forEach((t,i)=>{t.id=i;const n=cleanName(p.names[i]);if(!n)return;
+  if(i===3||i===5)t[0]=t[0].replace(/^Block \d/,()=>n);else t[0]=t[0].slice(0,t[0].indexOf(' · ')+3)+n});
+ p.extra.forEach(x=>{const t=[slotRange([x.s,x.e])+' · '+(cleanName(x.n)||'My slot'),'Your own slot.',slotPill([x.s,x.e])];t.id=x.id;r.push(t);st.push(x.s)});
+ return slotOrder(st).map(i=>r[i]).filter(t=>p.off.indexOf(t.id)<0);
+}
 function topicReadiness(id){return state.readiness[id]&&typeof state.readiness[id]==='object'?state.readiness[id]:{}}
 function readinessCounts(){let total=TOPICS.length*READINESS_STEPS.length,done=0;TOPICS.forEach(t=>READINESS_STEPS.forEach(([k])=>{if(topicReadiness(t.id)[k])done++}));return {done,total,pct:total?Math.round(done/total*100):0}}
 function topicPracticeStats(topic){const sessions=state.sessions.filter(x=>x.topic===topic.topic&&x.subject===topic.subject&&Number(x.questions)>0);const q=sessions.reduce((n,x)=>n+Number(x.questions||0),0),c=sessions.reduce((n,x)=>n+Number(x.correct||0),0);return {questions:q,correct:c,accuracy:q?c/q*100:null,sessions:sessions.length}}
@@ -1943,9 +1980,9 @@ function renderDashboard(){
  const due=dueMistakesNow(),pInfo=planInfo();
  const plan=pInfo.before?[]:planForDay(pInfo,due.length);
  const dnames=['SUN','MON','TUE','WED','THU','FRI','SAT'];
- document.getElementById('todayLabel').textContent=pInfo.before?'STARTS '+pInfo.start.toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase():'WEEK '+pInfo.week+' · '+dnames[pInfo.dow]+', '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase();
+ document.getElementById('todayLabel').textContent=pInfo.before?'STARTS '+pInfo.start.toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase():'WEEK '+pInfo.week+' · '+dnames[new Date().getDay()]+', '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase();
  const emptyHtml='<div class="empty">Your study plan starts on '+pInfo.start?.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'. Until then, keep your textbook and PYQs ready. You can change the start date in Settings.</div>';
- document.getElementById('todayTasks').innerHTML=!plan.length?emptyHtml:plan.map((t,i)=>{const k=today()+'-'+(EXAM==='mts'?'m':'')+i;return `<label class="task ${state.tasks[k]?'done':''}" style="margin:0"><input class="task-check" type="checkbox" data-task="${k}" ${state.tasks[k]?'checked':''}><span class="task-text"><strong>${esc(t[0])}</strong><small>${esc(t[1])}</small></span><span class="pill">${t[2]}</span></label>`}).join('');
+ document.getElementById('todayTasks').innerHTML=!plan.length?emptyHtml:plan.map((t,i)=>{const k=today()+'-'+(EXAM==='mts'?'m':'')+t.id;return `<label class="task ${state.tasks[k]?'done':''}" style="margin:0"><input class="task-check" type="checkbox" data-task="${k}" ${state.tasks[k]?'checked':''}><span class="task-text"><strong>${esc(t[0])}</strong><small>${esc(t[1])}</small></span><span class="pill">${t[2]}</span></label>`}).join('');
  const days=[];const start=new Date();start.setDate(start.getDate()-13);const logged=new Set(state.sessions.map(x=>x.date));for(let i=0;i<14;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=dateKey(d);days.push(`<div class="day ${key===today()?'today':''} ${logged.has(key)?'logged':''}" title="${key}">${d.getDate()}</div>`)}
  document.getElementById('miniCalendar').innerHTML=['S','M','T','W','T','F','S'].map(x=>`<div class="dayname">${x}</div>`).join('')+days.join('');
  document.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{state.tasks[el.dataset.task]=el.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}window.prepSpaceCloud?.queueSync();el.closest('.task').classList.toggle('done',el.checked)});
@@ -2042,7 +2079,7 @@ document.querySelector('#mistakeForm [name="subject"]').onchange=e=>populateTopi
 document.getElementById('studyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),x=Object.fromEntries(f.entries()),hours=Number(x.hours),questions=Number(x.questions||0),correct=Number(x.correct||0);if(!Number.isFinite(hours)||hours<0||hours>16||!Number.isInteger(questions)||questions<0||!Number.isInteger(correct)||correct<0||correct>questions){toast('Check study time and question counts. Correct answers must not exceed questions solved.');return}state.sessions.push({...x,id:crypto.randomUUID?.()||String(Date.now()),hours,questions,correct});const t=TOPICS.find(t=>t.topic===x.topic&&t.subject===x.subject);if(t&&getStatus(t)==='Not Started')state.statuses[t.id]={status:'Learning'};save();e.target.reset();document.querySelector('#studyForm [name="date"]').value=today();populateTopicSelect('studyTopic',document.getElementById('studySubject').value);toast('Study session saved. Keep going!')};
 document.getElementById('testForm').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target).entries()),a=Number(x.attempted),c=Number(x.correct);if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||a>100||c<0||c>100||c>a){toast('Enter whole-number counts from 0 to 100; correct answers cannot exceed attempts');return}const wrong=a-c;const ms=markScheme(x.type,x.subject);const score=c*ms[0]-wrong*ms[1];state.tests.push({...x,id:crypto.randomUUID?.()||String(Date.now()),attempted:a,correct:c,score,minutes:Number(x.minutes||0),target:x.target===''?null:Number(x.target),analysis:x.analysis||''});save();e.target.reset();document.querySelector('#testForm [name="date"]').value=today();toast('Test result saved. Analyse your weak areas next.')};
 document.getElementById('mistakeForm').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target).entries());state.mistakes.push({...x,id:crypto.randomUUID?.()||String(Date.now()),marks:Number(x.marks||0),reviews:{},mastered:false});save();e.target.reset();document.querySelector('#mistakeForm [name="date"]').value=today();populateTopicSelect('mistakeTopic',document.querySelector('#mistakeForm [name="subject"]').value);toast('Added to your mistake bank')};
-const settingsForm=document.getElementById('settingsForm');settingsForm.elements.targetHours.value=state.prefs.targetHours??5;settingsForm.elements.targetQuestions.value=state.prefs.targetQuestions??30;settingsForm.elements.planStart.value=planStartKey();buildSlotRows();settingsForm.onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target).entries()),h=Number(x.targetHours),q=Number(x.targetQuestions);if(!Number.isFinite(h)||h<1||h>12||!Number.isFinite(q)||q<5||q>300){toast('Set a daily target of 1–12 hours and 5–300 questions');return}const ps=/^\d{4}-\d{2}-\d{2}$/.test(x.planStart||'')?x.planStart:PLAN_START_DEFAULT;const slots=getSlots().map((d,i)=>{const r=document.querySelectorAll('#slotRows .slot-row')[i];if(!r)return d;const a=r.querySelector('[data-s]').value,b=r.querySelector('[data-e]').value;return TIME_RE.test(a)&&TIME_RE.test(b)&&a!==b?[a,b]:d});state.prefs={targetHours:h,targetQuestions:q,planStart:ps,slots};save();toast('Preferences saved')};
+const settingsForm=document.getElementById('settingsForm');settingsForm.elements.targetHours.value=state.prefs.targetHours??5;settingsForm.elements.targetQuestions.value=state.prefs.targetQuestions??30;settingsForm.elements.planStart.value=planStartKey();buildSlotRows();settingsForm.onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target).entries()),h=Number(x.targetHours),q=Number(x.targetQuestions);if(!Number.isFinite(h)||h<1||h>12||!Number.isFinite(q)||q<5||q>300){toast('Set a daily target of 1–12 hours and 5–300 questions');return}const ps=/^\d{4}-\d{2}-\d{2}$/.test(x.planStart||'')?x.planStart:PLAN_START_DEFAULT;const sd=readSlotRows();state.prefs={targetHours:h,targetQuestions:q,planStart:ps,slots:sd.slots,names:sd.names,off:sd.off,extra:sd.extra};save();toast('Preferences saved')};
 function download(name,data,type='application/json'){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportBackup(){download('prepspace-ssc-backup-'+today()+'.json',JSON.stringify(state,null,2))}
 document.getElementById('exportBackup').onclick=exportBackup;document.getElementById('backupTop').onclick=exportBackup;
@@ -2178,8 +2215,39 @@ syncExamUI();if(EXAM==='mts'){renderAll()}
 <script>
 (function(){
 const box=document.getElementById('slotRows'),st=document.getElementById('slotStart'),rs=document.getElementById('slotReset');
-if(st)st.addEventListener('change',()=>{if(!TIME_RE.test(st.value)||!box)return;const first=box.querySelector('[data-s="0"]');if(!first||!TIME_RE.test(first.value))return;const delta=t2m(st.value)-t2m(first.value);box.querySelectorAll('input[type=time]').forEach(i=>{if(TIME_RE.test(i.value))i.value=m2t(t2m(i.value)+delta)})});
-if(rs)rs.addEventListener('click',()=>{if(!box)return;box.querySelectorAll('.slot-row').forEach((r,i)=>{r.querySelector('[data-s]').value=PLAN_SLOTS_DEFAULT[i][0];r.querySelector('[data-e]').value=PLAN_SLOTS_DEFAULT[i][1]});if(st)st.value=PLAN_SLOTS_DEFAULT[0][0]});
+if(st)st.addEventListener('change',()=>{if(!TIME_RE.test(st.value)||!box)return;const first=[...box.querySelectorAll('[data-s]')][slotOrder([...box.querySelectorAll('[data-s]')].map(i=>i.value||'00:00'))[0]];if(!first||!TIME_RE.test(first.value))return;const delta=t2m(st.value)-t2m(first.value);box.querySelectorAll('input[type=time]').forEach(i=>{if(TIME_RE.test(i.value))i.value=m2t(t2m(i.value)+delta)})});
+if(box){box.addEventListener('change',()=>arrangeSlots());box.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-mv]');if(!btn)return;
+ const rows=[...box.querySelectorAll('.slot-row')],o=slotOrder(rows.map(r=>r.querySelector('[data-s]').value||'00:00'));
+ const k=o.indexOf(rows.indexOf(btn.closest('.slot-row'))),j=k+Number(btn.dataset.mv);if(j<0||j>=o.length)return;
+ const get=r=>[r.querySelector('[data-s]'),r.querySelector('[data-e]')];
+ const [as,ae]=get(rows[o[Math.min(j,k)]]),[bs,be]=get(rows[o[Math.max(j,k)]]);
+ if(![as,ae,bs,be].every(x=>TIME_RE.test(x.value)))return;
+ const a0=t2m(as.value),da=(t2m(ae.value)-a0+1440)%1440,db=(t2m(be.value)-t2m(bs.value)+1440)%1440,gap=(t2m(bs.value)-t2m(ae.value)+1440)%1440;
+ bs.value=m2t(a0);be.value=m2t(a0+db);as.value=m2t(a0+db+gap);ae.value=m2t(a0+db+gap+da);
+ arrangeSlots();
+});}
+if(rs)rs.addEventListener('click',()=>{if(box)buildSlotRows({slots:PLAN_SLOTS_DEFAULT.map(x=>x.slice()),names:{},off:[],extra:[]})});
+if(box)box.addEventListener('click',e=>{
+ const b=e.target.closest('[data-add],[data-del],[data-back],[data-preset]');if(!b)return;
+ if(b.dataset.preset){st.value=b.dataset.preset;st.dispatchEvent(new Event('change'));arrangeSlots();return}
+ const d=readSlotRows();
+ if(b.hasAttribute('data-add')){
+  const rows=[...box.querySelectorAll('.slot-row')],o=slotOrder(rows.map(r=>r.querySelector('[data-s]').value||'00:00'));
+  const end=rows[o[o.length-1]].querySelector('[data-e]').value||'12:00';
+  d.extra.push({id:'x'+Date.now(),n:'Naya slot',s:end,e:m2t(t2m(end)+30)});
+ }else if(b.dataset.back!=null)d.off=d.off.filter(i=>i!==Number(b.dataset.back));
+ else{
+  const row=b.closest('.slot-row'),id=row.dataset.id,name=row.querySelector('.slot-name').value||'Ye slot';
+  FX.confirm({title:'Slot delete karein?',message:'“'+name+'” schedule se hat jaayega.',confirmText:'Yes',cancelText:'No',danger:true}).then(ok=>{
+   if(!ok)return;const now=readSlotRows();
+   if(id[0]==='x')now.extra=now.extra.filter(x=>x.id!==id);else now.off.push(Number(id));
+   buildSlotRows(now);
+  });
+  return;
+ }
+ buildSlotRows(d);
+});
 })();
 </script>
 <script>
@@ -2960,7 +3028,7 @@ function ext(){if(!state.ext||typeof state.ext!=='object')state.ext={};return st
 function tick(dayKey,g){return 'dr2-'+EXAM+'-'+dayKey+'-'+g}
 function content(d){
  var key=dateKey(d),e=state.ext||{},doneAt=e.doneAt||{},legacy=e.legacy||{};
- var lines=planForDay(planInfo(d),0).filter(function(t){return t[0].indexOf('Block ')===0&&t[2]!=='REST'}).map(function(t){var x=t[0].replace(/^Block \d+ \(.*?\) · /,''),i=x.indexOf(' — ');return i>0?[x.slice(0,i),x.slice(i+3)]:['',x]});
+ var lines=planForDay(planInfo(d),0).filter(function(t){return (t.id===3||t.id===5)&&t[2]!=='REST'}).map(function(t){var x=t[0].replace(/^.*?\) · /,''),i=x.indexOf(' — ');return i>0?[x.slice(0,i),x.slice(i+3)]:['',x]});
  var done=TOPICS.filter(function(t){return doneAt[t.id]===key&&!legacy[t.id]}).map(function(t){return t.topic});
  var real=[];
  state.sessions.forEach(function(x){if(x.date===key&&x.topic&&done.indexOf(x.topic)<0&&real.indexOf(x.topic)<0)real.push(x.topic)});
